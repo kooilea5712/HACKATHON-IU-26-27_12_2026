@@ -1,0 +1,27 @@
+# Hồ sơ đăng ký: chứa thông tin cá nhân, KHÔNG đưa lên git
+H*IT Hackathon*.pdf
+H*IT Hackathon*.docx
+ho-so-ca-nhan/
+
+# Khóa bí mật
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# File tạm của Word và hệ điều hành
+~$*
+.DS_Store
+Thumbs.db
+
+# Cấu hình AI cá nhân
+.claude/settings.local.json
+
+# Kết quả build thường gặp
+node_modules/
+__pycache__/
+.venv/
+target/
+build/
+dist/
