@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tấm vải biết nói: minh họa cách xếp</title>
+<style>
+:root{--nen:#eef2f3;--giay:#fff;--muc:#17303b;--mo:#546a74;--vien:#c6d2d6;--da:#2f5d73;--soi:#d08a2e;--cat:#7fa650;--do:#c8352b;--nuoc:#cfe6ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--nen);color:var(--muc);font:17px/1.6 "Segoe UI",system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px;text-wrap:balance}
+h2{font-size:23px;margin:48px 0 8px}
+p{max-width:70ch;margin:8px 0}
+.khung{background:var(--giay);border:1px solid var(--vien);border-radius:6px;padding:16px;margin-top:16px}
+canvas{display:block;width:100%;height:auto}
+.nut{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px}
+button{font:inherit;font-weight:600;padding:8px 16px;border-radius:5px;border:1px solid var(--muc);background:var(--giay);color:var(--muc);cursor:pointer}
+button.chinh{background:var(--muc);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--soi);outline-offset:2px}
+label{display:inline-flex;gap:8px;align-items:center;cursor:pointer}
+input{accent-color:var(--muc);width:17px;height:17px}
+.buoc{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 0;padding:0;list-style:none}
+.buoc li{border-top:4px solid var(--vien);padding-top:8px;color:var(--mo);font-size:15px;line-height:1.45}
+.buoc b{display:block;font-size:17px}
+.buoc li.dang{border-color:var(--soi);color:var(--muc)}
+#tin{min-height:3.2em;margin:12px 0 0;max-width:none}
+.so{font-variant-numeric:tabular-nums}
+.hu{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--vien);vertical-align:top}
+th{font-size:14px;color:var(--mo)}
+.o{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+#luoi{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+figure{margin:0;border:1px solid var(--vien);border-radius:5px;padding:8px;background:var(--giay)}
+figure.nhat{border:3px solid var(--soi);padding:6px}
+figcaption{font-size:14px;line-height:1.45;margin-top:6px}
+li{max-width:70ch}
+.cuon{overflow-x:auto}
+@media(max-width:720px){.hu,.buoc{grid-template-columns:1fr}.hu svg{max-width:180px;margin:auto}#luoi{grid-template-columns:1fr 1fr}h1{font-size:27px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Tấm vải như một cái hũ, các mảnh rập tự chen chỗ cho nhau</h1>
+<p>Đá, sỏi, cát được lắc trong hũ sẽ lấp vào khe của nhau. Bấm <b>Chạy</b> để xem một bộ xếp thu nhỏ làm đúng việc đó với các mảnh rập.</p>
+
+<div class="khung">
+  <div class="nut">
+    <button class="chinh" id="chay">Chạy</button>
+    <button id="moi">Lắc hũ kiểu khác</button>
+    <label><input type="checkbox" id="noi" checked> Cho mảnh lên tiếng</label>
+    <label><input type="checkbox" id="cham"> Chạy chậm</label>
+  </div>
+  <canvas id="vai" width="1200" height="600" role="img" aria-label="Tấm vải và các mảnh rập đang được xếp"></canvas>
+  <p id="tin" aria-live="polite"></p>
+  <ol class="buoc">
+    <li data-p="ket"><b>1. Kết tinh</b>Xếp nhanh theo khung chữ nhật để có ngay một lời giải hợp lệ.</li>
+    <li data-p="nung"><b>2. Nung chảy</b>Nhét thêm một bộ, cho đè nhau tạm thời, rồi các mảnh chen nhau tới khi hết đè.</li>
+    <li data-p="toi"><b>3. Tôi</b>Giữ nguyên số bộ, dồn các mảnh sang trái để vải thừa thành một dải lớn.</li>
+  </ol>
+</div>
+
+<h2>Cái hũ tương ứng với gì?</h2>
+<div class="khung hu">
+  <svg viewBox="0 0 200 230" role="img" aria-label="Hũ chứa đá, sỏi, cát và nước">
+    <path d="M30 70H170V205Q170 220 155 220H45Q30 220 30 205Z" fill="#cfe6ee"/>
+    <g fill="#2f5d73"><path d="M36 178l22-20 34 6 6 32-18 18H44z"/><path d="M106 170l30-16 28 18-2 34-26 10-28-10z"/><path d="M62 112l34-12 24 20-8 30-36 4-20-18z"/></g>
+    <g fill="#d08a2e"><path d="M128 110l20-8 14 14-8 18-22 2z"/><path d="M36 120l14-6 4 22-8 12-12-6z"/><path d="M94 166l8-8 8 8-8 10z"/></g>
+    <g fill="#7fa650"><circle cx="126" cy="146" r="5"/><circle cx="103" cy="206" r="5"/><circle cx="160" cy="150" r="5"/><circle cx="60" cy="152" r="4"/><circle cx="124" cy="102" r="5"/><circle cx="54" cy="104" r="5"/><circle cx="103" cy="190" r="4"/><circle cx="142" cy="94" r="4"/></g>
+    <path d="M30 30V205Q30 220 45 220H155Q170 220 170 205V30M22 24H178" fill="none" stroke="#17303b" stroke-width="5" stroke-linecap="round"/>
+  </svg>
+  <div class="cuon"><table>
+    <tr><th>Trong hũ</th><th>Trên vải</th><th>Cách xử lý</th></tr>
+    <tr><td><span class="o" style="background:var(--da)"></span>Đá</td><td>Thân áo</td><td>Đặt trước, vì khó tìm chỗ nhất</td></tr>
+    <tr><td><span class="o" style="background:var(--soi)"></span>Sỏi</td><td>Tay áo, cổ áo</td><td>Chen vào giữa các thân áo</td></tr>
+    <tr><td><span class="o" style="background:var(--cat)"></span>Cát</td><td>Túi, miếng tròn</td><td>Lấp các khe còn lại</td></tr>
+    <tr><td><span class="o" style="background:var(--nuoc);border:1px solid #8fb5c2"></span>Nước, bụi</td><td>Vải thừa</td><td>Không cắt thành mảnh; dồn thành mảng lớn để tái sử dụng</td></tr>
+  </table></div>
+</div>
+
+<h2>Các mảnh nói chuyện với hệ thống thế nào?</h2>
+<p>Mỗi mảnh dò các điểm ngay sát viền của nó và báo lại một trong hai câu:</p>
+<ul>
+  <li><b>"Tôi đang bị đè."</b> Mảnh này cần tìm chỗ mới. Càng bị đè lâu, tiếng nói càng nặng.</li>
+  <li><b>"Quanh tôi còn trống 45%."</b> Hệ thống lấy chính các điểm trống đó (chấm xanh trên hình) làm chỗ thử cho mảnh đang bị đè.</li>
+</ul>
+<p>Hệ thống chỉ nhận một lời đề nghị khi phép đo hình học cho thấy chồng lấn giảm thật.</p>
+<p><b>Đã đo thử trên mô hình này:</b> với 52 hạt giống, bật tiếng nói đạt 8 bộ ở 44 lần, tắt đạt 45 lần. Nghĩa là cách dùng hiện tại chưa giúp xếp được nhiều hơn. Tiếng nói vẫn có ích để giải thích sơ đồ; muốn dùng để tăng điểm thì cần thử cách khác, ví dụ ghép mảnh theo hình dạng khe trống, rồi đo lại trên dữ liệu của BTC.</p>
+
+<h2>Nhiều kết quả, không chỉ một</h2>
+<p>Mỗi lần lắc bằng một hạt giống khác cho ra một sơ đồ khác. Giữ lại cả nhóm, xếp hạng theo số bộ trước, rồi theo dải vải thừa.</p>
+<div class="khung">
+  <div class="nut"><button class="chinh" id="nhieu">Lắc 12 lần</button><span id="tiendo" class="so" aria-live="polite"></span></div>
+  <div id="luoi"></div>
+</div>
+
+<h2>Ba điều cần giữ đúng với đề</h2>
+<ul>
+  <li><b>Cát không được tính lẻ.</b> Điểm chỉ tính bộ đủ mảnh. Lấp khe bằng thật nhiều túi mà thiếu thân áo thì không được gì.</li>
+  <li><b>Trống quanh một mảnh chưa chắc là xấu.</b> Khi không thêm được bộ nữa, nên dồn khoảng trống vào một chỗ thay vì chia đều.</li>
+  <li><b>Nộp một, giữ nhiều.</b> BTC chấm một file lời giải cho mỗi bộ dữ liệu. Các sơ đồ cùng số bộ bằng điểm nhau, nên phần còn lại dùng để người thiết kế chọn trên website.</li>
+</ul>
+<p style="color:var(--mo);font-size:15px">Đây là mô hình thu nhỏ: vải 300 × 150 đơn vị, bộ rập tự vẽ, khe 1 đơn vị. Nó không dùng dữ liệu của BTC và không phải bộ giải dự thi.</p>
+</main>
+
+<script id="engine">
+const W=300,H=150,GAP=1;
+// Mỗi mảnh là hợp của các phần lồi; "vien" là đường viền để vẽ.
+function tron(r,k){const a=[];for(let i=0;i<k;i++){const t=(i+.5)*2*Math.PI/k,R=r/Math.cos(Math.PI/k);a.push([R*Math.cos(t),R*Math.sin(t)])}return a}
+const LOAI=[
+ {ten:'Thân áo',sl:2,co:'da',vien:[[0,0],[48,0],[48,22],[42,26],[42,36],[30,36],[24,29],[18,36],[6,36],[6,26],[0,22]],
+  phan:[[[0,0],[48,0],[48,22],[0,22]],[[0,22],[48,22],[42,26],[6,26]],[[6,26],[42,26],[42,29],[6,29]],[[6,29],[24,29],[18,36],[6,36]],[[24,29],[42,29],[42,36],[30,36]]]},
+ {ten:'Tay áo',sl:2,co:'soi',vien:[[4,0],[26,0],[30,14],[15,21],[0,14]],phan:[[[4,0],[26,0],[30,14],[15,21],[0,14]]]},
+ {ten:'Cổ áo',sl:1,co:'soi',vien:[[0,0],[30,0],[26,7],[4,7]],phan:[[[0,0],[30,0],[26,7],[4,7]]]},
+ {ten:'Túi',sl:2,co:'cat',vien:[[0,0],[10,0],[10,9],[5,12],[0,9]],phan:[[[0,0],[10,0],[10,9],[5,12],[0,9]]]},
+ {ten:'Miếng tròn',sl:1,co:'cat',vien:tron(5,16),phan:[tron(5,16)]}
+];
+for(const L of LOAI){let a=0,cx=0,cy=0;const v=L.vien;
+ for(let i=0;i<v.length;i++){const p=v[i],q=v[(i+1)%v.length],c=p[0]*q[1]-q[0]*p[1];a+=c;cx+=(p[0]+q[0])*c;cy+=(p[1]+q[1])*c}
+ a/=2;cx/=6*a;cy/=6*a;L.S=a;const d=p=>[p[0]-cx,p[1]-cy];L.vien=v.map(d);L.phan=L.phan.map(p=>p.map(d));
+ L.R=Math.max(...L.vien.map(p=>Math.hypot(...p)));L.nang=Math.sqrt(a)}
+const S_BO=LOAI.reduce((s,L)=>s+L.S*L.sl,0);
+const CAN_TREN=Math.floor((W+GAP)*(H+GAP)/S_BO);
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function dat(l,x,y,g){ // đặt mảnh, kẹp vào trong vải
+ const L=LOAI[l],c=Math.cos(g),s=Math.sin(g);let a=1e9,b=1e9,A=-1e9,B=-1e9;
+ for(const p of L.vien){const u=p[0]*c-p[1]*s,v=p[0]*s+p[1]*c;if(u<a)a=u;if(u>A)A=u;if(v<b)b=v;if(v>B)B=v}
+ x=Math.min(Math.max(x,-a),W-A);y=Math.min(Math.max(y,-b),H-B);
+ const q=L.phan.map(P=>P.map(p=>[p[0]*c-p[1]*s+x,p[0]*s+p[1]*c+y]));
+ return{l,x,y,g,q,phai:x+A,trai:x+a}}
+function lun(P,Q){ // độ lún SAT, tính cả khe; 0 nghĩa là cách nhau ít nhất GAP
+ let m=1e9;
+ for(let k=0;k<2;k++){const A=k?Q:P,B=k?P:Q;
+  for(let i=0;i<A.length;i++){const p=A[i],r=A[(i+1)%A.length];let nx=r[1]-p[1],ny=p[0]-r[0];const d=Math.hypot(nx,ny);nx/=d;ny/=d;
+   let t=1e9;for(const b of B){const h=(b[0]-p[0])*nx+(b[1]-p[1])*ny;if(h<t)t=h}
+   const o=GAP+1e-7-t;if(o<=0)return 0;if(o<m)m=o}}
+ return m}
+function de(a,b){const R=LOAI[a.l].R+LOAI[b.l].R+GAP,dx=a.x-b.x,dy=a.y-b.y;if(dx*dx+dy*dy>=R*R)return 0;
+ let s=0;for(const P of a.q)for(const Q of b.q)s+=lun(P,Q);return s&&(s+.3)*Math.min(LOAI[a.l].nang,LOAI[b.l].nang)/10}
+function trongDaGiac(P,x,y){for(let i=0;i<P.length;i++){const p=P[i],r=P[(i+1)%P.length];if((r[0]-p[0])*(y-p[1])-(r[1]-p[1])*(x-p[0])<0)return false}return true}
+class Hu{
+ constructor(seed,noi=true,kien=160){this.r=rng(seed);this.seed=seed;this.noi=noi;this.kien=kien;this.pha='ket';this.m=[];this.trong=[];this.luot=0;this.nhatKy='';this.ketTinh()}
+ motBo(){const a=[];LOAI.forEach((L,l)=>{for(let i=0;i<L.sl;i++)a.push(l)});return a}
+ keo(n){ // xếp kệ theo khung chữ nhật
+  const ds=[];for(let i=0;i<n;i++)ds.push(...this.motBo());
+  const kh=l=>{const v=LOAI[l].vien,xs=v.map(p=>p[0]),ys=v.map(p=>p[1]);return[Math.min(...xs),Math.min(...ys),Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys)]};
+  ds.sort((a,b)=>kh(b)[3]-kh(a)[3]);let x=0,y=0,h=0;const ra=[];
+  for(const l of ds){const[a,b,w,c]=kh(l);if(x+w>W){x=0;y+=h+GAP+.01;h=0}if(y+c>H)return null;ra.push(dat(l,x-a,y-b,0));x+=w+GAP+.01;h=Math.max(h,c)}return ra}
+ ketTinh(){let n=0,t=[];for(;;){const k=this.keo(n+1);if(!k)break;n++;t=k}this.n=n;this.m=t;this.tot=t.slice();this.nDau=n;this.nhatKy=`Kết tinh: có ngay ${n} bộ hợp lệ.`}
+ themBo(){this.m=this.tot.slice();for(const l of this.motBo())this.m.push(dat(l,this.r()*W,this.r()*H,this.r()*6.283));
+  const N=this.m.length;this.tg=Array.from({length:N},()=>new Float64Array(N).fill(1));this.luot=0;this.pha='nung';this.nhatKy=`Nung chảy: thử nhét bộ thứ ${this.n+1}.`}
+ gia(i,c,tran=1e9){let s=0;const w=this.tg[i];for(let j=0;j<this.m.length;j++)if(j!==i){const d=de(c,this.m[j]);if(d){s+=d*w[j];if(s>=tran)return s}}return s}
+ nghe(){ // mỗi mảnh tự dò các điểm sát viền
+  this.trong=[];const k=7;
+  this.m.forEach((a,i)=>{const v=LOAI[a.l].vien,c=Math.cos(a.g),s=Math.sin(a.g);let dem=0,tong=0;const d=[];
+   for(let e=0;e<v.length;e++){const p=v[e],q=v[(e+1)%v.length],L=Math.hypot(q[0]-p[0],q[1]-p[1]),nx=(q[1]-p[1])/L,ny=(p[0]-q[0])/L,b=Math.max(1,Math.round(L/8));
+    for(let t=0;t<b;t++){const f=(t+.5)/b,u=p[0]+(q[0]-p[0])*f+nx*k,w=p[1]+(q[1]-p[1])*f+ny*k,x=u*c-w*s+a.x,y=u*s+w*c+a.y;tong++;
+     if(x<0||y<0||x>W||y>H)continue;
+     if(this.m.some(o=>{const R=LOAI[o.l].R;return(o.x-x)**2+(o.y-y)**2<R*R&&o.q.some(P=>trongDaGiac(P,x,y))}))continue;
+     dem++;d.push([x,y])}}
+   this.trong.push({i,ti:dem/tong,d})});
+  this.diem=this.trong.slice().sort((a,b)=>b.ti-a.ti).slice(0,12).flatMap(t=>t.d)}
+ tinh(i,c,g){let d=6,a=.35;for(let k=0;k<9&&g>0;k++){let doi=false;
+   for(const[u,v,w]of[[d,0,0],[-d,0,0],[0,d,0],[0,-d,0],[0,0,a],[0,0,-a]]){const t=dat(c.l,c.x+u,c.y+v,c.g+w),h=this.gia(i,t,g);if(h<g){g=h;c=t;doi=true;break}}
+   if(!doi){d/=2;a/=2}}return[c,g]}
+ buocNung(){
+  if(this.luot%4===0)this.nghe();this.luot++;
+  const N=this.m.length;let ds=[];for(let i=0;i<N;i++)if(this.gia(i,this.m[i],1e-12)>0)ds.push(i);
+  ds.sort(()=>this.r()-.5);
+  for(const i of ds){const cu=this.m[i];let g=this.gia(i,cu);if(!g)continue;
+   let[b,gb]=this.tinh(i,cu,g);const K=24;let t=null,gt=1e9;
+   for(let k=0;k<K&&gb>0;k++){let x,y;if(this.noi&&this.diem.length&&k<K/2){const p=this.diem[this.r()*this.diem.length|0];x=p[0]+(this.r()-.5)*10;y=p[1]+(this.r()-.5)*10}else{x=this.r()*W;y=this.r()*H}
+    const c=dat(cu.l,x,y,this.r()<.6?(this.r()*4|0)*Math.PI/2:this.r()*6.283),h=this.gia(i,c,gt);if(h<gt){gt=h;t=c}}
+   if(t&&gb>0){const[c,h]=this.tinh(i,t,gt);if(h<gb){b=c;gb=h}}
+   if(gb<g)this.m[i]=b}
+  this.biDe=[];let tong=0;const nang=new Float64Array(N);
+  for(let i=0;i<N;i++)for(let j=0;j<i;j++){const d=de(this.m[i],this.m[j]);if(d){tong+=d;this.tg[i][j]=this.tg[j][i]=this.tg[i][j]*1.25;nang[i]+=this.tg[i][j];nang[j]+=this.tg[i][j]}else if(this.tg[i][j]>1)this.tg[i][j]=this.tg[j][i]=Math.max(1,this.tg[i][j]*.97)}
+  for(let i=0;i<N;i++)if(nang[i])this.biDe.push([i,nang[i]]);this.biDe.sort((a,b)=>b[1]-a[1]);
+  if(!tong){this.n++;this.tot=this.m.slice();this.nhatKy=`Đã chen được bộ thứ ${this.n}, không còn mảnh nào đè nhau.`;this.vua=true;this.biDe=[];
+   if(this.n>=CAN_TREN)this.vaoToi();else this.themSau=true}
+  else if(this.luot>=this.kien){const k=this.biDe[0];this.tac=k&&LOAI[this.m[k[0]].l].ten;this.vaoToi()}}
+ vaoToi(){this.pha='toi';this.m=this.tot.slice();this.biDe=[];this.trong=[];this.luot=0;const N=this.m.length;this.tg=Array.from({length:N},()=>new Float64Array(N).fill(1));
+  this.nhatKy=`Tôi: giữ ${this.n} bộ, dồn vải thừa sang phải.`+(this.tac?` Lần thử bộ thứ ${this.n+1} vướng nhiều nhất ở ${this.tac.toLowerCase()}.`:'')}
+ buocToi(){this.luot++;const th=this.m.map((_,i)=>i).sort((a,b)=>this.m[a].trai-this.m[b].trai);
+  for(const i of th){let b=this.m[i];for(let d=16;d>.05;d/=2)for(const v of[0,d/2,-d/2]){const c=dat(b.l,b.x-d,b.y+v,b.g);if(c.phai<b.phai-1e-6&&!this.gia(i,c,1e-12)){b=c;break}}this.m[i]=b}
+  const xa=th.slice().sort((a,b)=>this.m[b].phai-this.m[a].phai).slice(0,5);
+  for(const i of xa)for(let k=0;k<60;k++){const b=this.m[i],c=dat(b.l,this.r()*b.x,this.r()*H,this.r()<.6?(this.r()*4|0)*Math.PI/2:this.r()*6.283);if(c.phai<b.phai-.5&&!this.gia(i,c,1e-12)){this.m[i]=c;break}}
+  this.tot=this.m.slice();if(this.luot>=45){this.pha='xong';this.nhatKy=`Xong: ${this.n} bộ (lúc đầu ${this.nDau}), dải vải thừa bên phải rộng ${this.dai().toFixed(0)} đơn vị.`+(this.tac?` Mảnh gây tắc khi thử bộ thứ ${this.n+1}: ${this.tac.toLowerCase()}.`:'')}}
+ dai(){return W-Math.max(...this.tot.map(a=>a.phai))}
+ hopLe(){for(let i=0;i<this.tot.length;i++)for(let j=0;j<i;j++)if(de(this.tot[i],this.tot[j]))return false;return this.tot.length===this.n*this.motBo().length}
+ buoc(){if(this.pha==='ket'||this.themSau){this.themSau=false;this.themBo()}else if(this.pha==='nung')this.buocNung();else if(this.pha==='toi')this.buocToi();return this.pha!=='xong'}
+}
+</script>
+<script>
+const $=s=>document.querySelector(s),MAU={da:'#2f5d73',soi:'#d08a2e',cat:'#7fa650'};
+function ve(cv,hu,nho){const c=cv.getContext('2d'),k=cv.width/W;c.setTransform(k,0,0,k,0,0);c.fillStyle='#cfe6ee';c.fillRect(0,0,W,H);
+ const ds=nho?hu.tot:hu.m,bi=new Set((hu.biDe||[]).map(b=>b[0]));
+ ds.forEach((a,i)=>{const L=LOAI[a.l];c.save();c.translate(a.x,a.y);c.rotate(a.g);c.beginPath();
+  if(a.l===4)c.arc(0,0,5,0,7);else{L.vien.forEach((p,j)=>j?c.lineTo(...p):c.moveTo(...p));c.closePath()}
+  c.globalAlpha=bi.has(i)&&!nho?.72:1;c.fillStyle=MAU[L.co];c.fill();c.globalAlpha=1;if(bi.has(i)&&!nho){c.lineWidth=1.3;c.strokeStyle='#c8352b';c.stroke()}c.restore()});
+ if(nho)return;
+ if(hu.pha==='nung'&&hu.noi){c.fillStyle='#0b7fa5';for(const p of hu.diem||[]){c.beginPath();c.arc(p[0],p[1],.9,0,7);c.fill()}}
+ if(hu.pha==='xong'&&hu.dai()>3){const d=hu.dai();c.setLineDash([3,2]);c.lineWidth=.8;c.strokeStyle='#17303b';c.strokeRect(W-d+.6,.6,d-1.2,H-1.2);c.setLineDash([])}
+ if(hu.pha==='nung'){const n=[];if(hu.biDe&&hu.biDe[0])n.push([hu.m[hu.biDe[0][0]],'Tôi đang bị đè!','#c8352b']);
+  if(hu.noi&&hu.trong.length){const t=hu.trong.filter(t=>!bi.has(t.i)).sort((a,b)=>b.ti-a.ti)[0];if(t&&t.ti>.1)n.push([hu.m[t.i],`Quanh tôi còn trống ${Math.round(t.ti*100)}%`,'#17303b'])}
+  c.font='600 7px "Segoe UI",sans-serif';c.textBaseline='middle';let truoc=null;
+  for(const[a,s,m]of n){const w=c.measureText(s).width+8,x=Math.min(Math.max(a.x-w/2,1),W-w-1);let y=a.y>22?a.y-20:a.y+9;if(truoc&&Math.abs(truoc[1]-y)<13&&x<truoc[0]+truoc[2]&&truoc[0]<x+w)y=truoc[1]+(truoc[1]>H/2?-14:14);truoc=[x,y,w];
+   c.fillStyle=m;c.beginPath();c.roundRect(x,y,w,12,3);c.fill();c.beginPath();c.lineWidth=.8;c.strokeStyle=m;c.moveTo(x+w/2,y+6);c.lineTo(a.x,a.y);c.stroke();c.fillStyle='#fff';c.fillText(s,x+4,y+6.3)}}}
+let seed=1,hu,chay=false,dem=0;
+function tin(){$('#tin').textContent=hu.nhatKy;document.querySelectorAll('.buoc li').forEach(l=>l.classList.toggle('dang',l.dataset.p===hu.pha))}
+function lam(){hu=new Hu(seed,$('#noi').checked);chay=false;$('#chay').textContent='Chạy';ve($('#vai'),hu);tin()}
+function khung(){if(!chay)return;if(dem-->0)return requestAnimationFrame(khung);
+ const con=hu.buoc();ve($('#vai'),hu);tin();dem=hu.vua?35:$('#cham').checked?22:2;hu.vua=false;
+ if(con)requestAnimationFrame(khung);else{chay=false;$('#chay').textContent='Chạy lại'}}
+$('#chay').onclick=()=>{if(hu.pha==='xong')lam();chay=!chay;dem=0;$('#chay').textContent=chay?'Tạm dừng':'Chạy tiếp';if(chay)requestAnimationFrame(khung)};
+$('#moi').onclick=()=>{seed++;lam();$('#chay').click()};
+$('#noi').onchange=lam;
+$('#nhieu').onclick=async()=>{const b=$('#nhieu');b.disabled=true;const kq=[],goc=100+Math.floor(Math.random()*1e5);$('#luoi').replaceChildren();
+ for(let i=0;i<12;i++){$('#tiendo').textContent=`Đang lắc lần ${i+1}/12`;const h=new Hu(goc+i,true,90);let t=performance.now();while(h.buoc())if(performance.now()-t>25){await new Promise(r=>setTimeout(r));t=performance.now()}if(h.hopLe())kq.push(h)}
+ kq.sort((a,b)=>b.n-a.n||b.dai()-a.dai());const cao=kq.filter(h=>h.n===kq[0].n).length;
+ $('#tiendo').textContent=`${kq.length}/12 sơ đồ hợp lệ; ${cao} sơ đồ cùng đạt mức cao nhất là ${kq[0].n} bộ.`;
+ kq.slice(0,6).forEach((h,i)=>{const f=document.createElement('figure'),c=document.createElement('canvas'),t=document.createElement('figcaption');c.width=600;c.height=300;ve(c,h,true);
+  t.innerHTML=`<b>${h.n} bộ</b>, dải thừa ${h.dai().toFixed(0)} đơn vị${i?'':'<br><b>Chọn để nộp</b>'}`;if(!i)f.className='nhat';f.append(c,t);$('#luoi').append(f)});b.disabled=false};
+lam();
+</script>
+</body>
+</html>
