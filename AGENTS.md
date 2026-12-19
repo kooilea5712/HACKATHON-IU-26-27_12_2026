@@ -15,7 +15,7 @@ Thứ tự ưu tiên khi nguồn mâu thuẫn: **đề thi và Thể lệ của 
 
 "Tấm vải biết nói" là dự án dự thi IT Hackathon 2026: xếp nhiều bộ rập hoàn chỉnh nhất lên tấm vải, kèm lớp tư vấn sửa rập và tái sử dụng vải thừa.
 
-**Trạng thái 19/12/2026:** chỉ có tài liệu, chưa có mã nguồn. Ngôn ngữ lập trình chưa chốt (đề xuất Rust hoặc C++ cho bộ giải). Chưa có lệnh build hay test; khi có thì bổ sung vào mục 7.
+**Trạng thái 19/12/2026:** đã có bộ giải Rust trong `solver/` trên nhánh phát triển. Lệnh chạy ở mục 7.
 
 ## 3. Luật bài toán (bắt buộc)
 
@@ -70,7 +70,7 @@ Các nguyên tắc không được phá:
 ## 5. Trung thực
 
 - Không bịa kết quả, số liệu, hình ảnh hay trích dẫn. Chưa chạy thì nói chưa chạy.
-- Nhóm **chưa có kết quả thực nghiệm** tính đến 19/12/2026. Số 515 → 503 bộ trong bản nháp là **cận lý thuyết** trên ví dụ của đề, không phải số bộ đã xếp được.
+- Xem [số liệu thử nghiệm và phạm vi kiểm chứng](solver/README.md) ngày 19/12/2026. Số 515 → 503 bộ trong bản nháp là **cận lý thuyết** trên ví dụ của đề, không phải số bộ đã xếp được.
 - Không viết "chưa ai từng làm". Sửa rập khi xếp đã có FittedGenes (2026) và WasteBanned (2024).
 - Lõi xếp hình là thuật toán tối ưu; đừng gọi cả hệ thống là học máy.
 
@@ -85,14 +85,14 @@ Các nguyên tắc không được phá:
 
 ## 7. Khi viết mã
 
-Chưa có mã nguồn. Thứ tự nên làm: **checker nội bộ → đọc dữ liệu → phương pháp nền → bộ giải → AI trực giác → website**.
+Thứ tự nên làm: **checker nội bộ → đọc dữ liệu → phương pháp nền → bộ giải → AI trực giác → website**.
 
 - Thay đổi nhỏ, đúng phạm vi; không tự thêm thư viện lớn khi chưa hỏi.
 - Mọi lời giải phải qua checker nội bộ trước khi xuất.
 - Ca kiểm thử nên có: khe đúng 1 mm, chạm mép, lồng chỗ lõm, hình tròn, mảnh bị lật, thiếu mảnh, không có bộ nào xếp vừa.
 - Dùng hạt giống ngẫu nhiên cố định khi so sánh; ghi rõ máy chạy, số file và thời gian.
 
-Lệnh cài đặt, chạy và kiểm thử: _bổ sung khi có mã nguồn_.
+Từ `solver/`, chạy `cargo build --release --locked` và `cargo test --release --locked`. Xem [hướng dẫn chạy bộ giải](solver/README.md).
 
 ## 8. Trước khi báo hoàn thành
 

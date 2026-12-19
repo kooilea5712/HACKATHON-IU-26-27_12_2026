@@ -3,7 +3,7 @@
 Hệ thống giác sơ đồ ứng dụng AI, biết góp ý sửa rập và tái sinh vải thừa.
 Dự án tham gia **IT Hackathon 2026** (Trường Đại học Quốc tế, ĐHQG-HCM).
 
-> **Trạng thái (19/12/2026):** đang hoàn thiện thuyết minh vòng loại, **chưa có mã nguồn**. Ý tưởng còn có thể thay đổi sau buổi họp nhóm.
+> **Trạng thái (19/12/2026):** đã có [bộ giải Rust và hướng dẫn chạy](solver/README.md) trên nhánh phát triển. Đã kiểm tra BLF và Kết tinh trên 1.000 mẫu, bản đầy đủ trên 15 mẫu. Xem [góp ý B5.2 của Trung](solver/B5_2.md).
 >
 > **Dùng công cụ AI?** Cho nó đọc [AGENTS.md](AGENTS.md) trước tiên.
 
@@ -79,3 +79,4 @@ Ai dùng AI thì thêm một dòng. Không khai báo có thể bị trừ đến
 | Ngày | Người dùng | Công cụ | Dùng để làm gì |
 |---|---|---|---|
 | 19/12/2026 | _điền tên_ | Claude (Anthropic) | Lên ý tưởng, tìm tài liệu, soạn bản nháp thuyết minh, README và AGENTS.md |
+| 19/12/2026 | Trung (phần bộ giải) | ChatGPT / Codex (OpenAI) | Phát triển và tích hợp bộ giải Rust, hỗ trợ thử nghiệm, kiểm tra đầu ra và soạn góp ý B5.2 |
