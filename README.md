@@ -40,7 +40,7 @@ Liên kết của BTC: [trang demo](https://it-hackathon-2026.vercel.app/) · [d
 
 ## Phân công
 
-Phân công đề xuất, nhóm chốt lại trong buổi họp.
+Phân công đề xuất, nhóm chốt lại trong buổi họp. **Việc cụ thể, hạn và tiêu chí hoàn thành: [PHAN_CONG.md](PHAN_CONG.md).**
 
 | Thành viên | Phần thuyết minh | Mảng phụ trách |
 |---|---|---|
@@ -48,7 +48,7 @@ Phân công đề xuất, nhóm chốt lại trong buổi họp.
 | Trung | B5.2 nội dung 2 | Bộ giải |
 | Lên | B3, B5.2 nội dung 1 và 3 | Dữ liệu, AI trực giác |
 | Duy | B2, B5.2 nội dung 4 và 5 | Lớp tư vấn, AI trò chuyện, website |
-| _Thành viên 5_ | B1, B4, khai báo AI | Nghiên cứu, soát lỗi |
+| Sang | B1, B4, khai báo AI | Kiểm thử, đánh giá, trình bày |
 
 Mỗi người tự trả lời cho phần của mình: **giữ gì, bỏ gì, thêm ý riêng nào, chứng minh thế nào**, rồi viết lại bằng lời của mình.
 
