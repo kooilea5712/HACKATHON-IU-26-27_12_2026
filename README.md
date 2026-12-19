@@ -79,3 +79,5 @@ Ai dùng AI thì thêm một dòng. Không khai báo có thể bị trừ đến
 | Ngày | Người dùng | Công cụ | Dùng để làm gì |
 |---|---|---|---|
 | 19/12/2026 | _điền tên_ | Claude (Anthropic) | Lên ý tưởng, tìm tài liệu, soạn bản nháp thuyết minh, README và AGENTS.md |
+| 19–20/12/2026 | Sang | OpenAI Codex | Hỗ trợ nghiên cứu tài liệu, rà soát và chỉnh sửa nội dung thuyết minh B1, B4 |
+| 20/12/2026 | Sang | ChatGPT (OpenAI) | Hỗ trợ phân tích tài liệu, đánh giá hướng nghiên cứu và cải thiện cách diễn đạt |
