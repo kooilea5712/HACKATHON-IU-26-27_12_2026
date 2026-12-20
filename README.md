@@ -79,3 +79,4 @@ Ai dùng AI thì thêm một dòng. Không khai báo có thể bị trừ đến
 | Ngày | Người dùng | Công cụ | Dùng để làm gì |
 |---|---|---|---|
 | 19/12/2026 | _điền tên_ | Claude (Anthropic) | Lên ý tưởng, tìm tài liệu, soạn bản nháp thuyết minh, README và AGENTS.md |
+| 19–20/12/2026 | Duy | Antigravity (Google) | Hỗ trợ rà soát thuyết minh mục B2, B5.2 (nội dung 4, 5), đối chiếu chéo kho nhóm và lập kế hoạch website |
