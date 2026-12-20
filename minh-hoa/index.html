@@ -3,46 +3,334 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tấm vải biết nói: minh họa cách xếp</title>
+<title>Tấm vải biết nói — Sơ đồ 6000×1500 & Lớp tư vấn</title>
 <style>
-:root{--nen:#eef2f3;--giay:#fff;--muc:#17303b;--mo:#546a74;--vien:#c6d2d6;--da:#2f5d73;--soi:#d08a2e;--cat:#7fa650;--do:#c8352b;--nuoc:#cfe6ee}
+:root{
+  --nen:#eef2f3;
+  --giay:#ffffff;
+  --muc:#17303b;
+  --mo:#546a74;
+  --vien:#c6d2d6;
+  --da:#2f5d73;
+  --soi:#d08a2e;
+  --cat:#7fa650;
+  --do:#c8352b;
+  --nuoc:#cfe6ee;
+  --xanh-la:#2e7d4f;
+  --nen-nhan:#f6f9fa;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--nen);color:var(--muc);font:17px/1.6 "Segoe UI",system-ui,sans-serif}
-main{max-width:1080px;margin:0 auto;padding:32px 20px 64px}
-h1{font-size:34px;line-height:1.2;margin:0 0 8px;text-wrap:balance}
-h2{font-size:23px;margin:48px 0 8px}
-p{max-width:70ch;margin:8px 0}
-.khung{background:var(--giay);border:1px solid var(--vien);border-radius:6px;padding:16px;margin-top:16px}
-canvas{display:block;width:100%;height:auto}
-.nut{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px}
-button{font:inherit;font-weight:600;padding:8px 16px;border-radius:5px;border:1px solid var(--muc);background:var(--giay);color:var(--muc);cursor:pointer}
+body{margin:0;background:var(--nen);color:var(--muc);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+header.topbar{background:var(--giay);border-bottom:1px solid var(--vien);position:sticky;top:0;z-index:20}
+.topbar-in{max-width:1360px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.brand h1{font-size:22px;line-height:1.2;margin:0}
+.brand p{margin:2px 0 0;font-size:13px;color:var(--mo)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab-btn{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:6px;border:1px solid var(--vien);background:var(--nen-nhan);color:var(--muc);cursor:pointer}
+.tab-btn[aria-selected="true"]{background:var(--muc);color:#fff;border-color:var(--muc)}
+.tab-panel[hidden]{display:none}
+
+/* Khung chung cho Tab 1 (Sơ đồ 6000x1500 & Lớp tư vấn) */
+.wrap{max-width:1360px;margin:0 auto;padding:18px 20px 56px}
+.khung{background:var(--giay);border:1px solid var(--vien);border-radius:8px;padding:16px;margin-top:14px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between}
+.toolbar-group{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+button,.file-btn{font:inherit;font-size:14px;font-weight:600;padding:7px 13px;border-radius:6px;border:1px solid var(--muc);background:var(--giay);color:var(--muc);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
 button.chinh{background:var(--muc);color:#fff}
+button.phu{border-color:var(--vien);background:var(--nen-nhan)}
+button.nho{font-size:13px;padding:5px 10px}
+button.tot{border-color:var(--xanh-la);color:var(--xanh-la)}
+button.tot.active{background:var(--xanh-la);color:#fff}
+button.canh-bao{border-color:var(--do);color:var(--do)}
+button.canh-bao.active{background:var(--do);color:#fff}
 button:disabled{opacity:.45;cursor:default}
-button:focus-visible,input:focus-visible{outline:3px solid var(--soi);outline-offset:2px}
-label{display:inline-flex;gap:8px;align-items:center;cursor:pointer}
-input{accent-color:var(--muc);width:17px;height:17px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--soi);outline-offset:2px}
+.file-btn input[type="file"]{display:none}
+
+.metrics{display:grid;grid-template-columns:repeat(5,minmax(140px,1fr));gap:10px;margin-top:14px}
+.metric{background:var(--giay);border:1px solid var(--vien);border-radius:8px;padding:11px 13px}
+.metric .k{font-size:12px;color:var(--mo);text-transform:uppercase;letter-spacing:.03em}
+.metric .v{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+.metric .sub{font-size:12px;color:var(--mo);margin-top:2px}
+.metric.ok .v{color:var(--xanh-la)}
+.metric.warn .v{color:var(--do)}
+
+.workspace{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(330px,1fr);gap:14px;margin-top:14px;align-items:start}
+.canvas-box{position:relative;border:1px solid var(--vien);border-radius:6px;background:var(--nen-nhan);overflow:hidden}
+#fabricCanvas{display:block;width:100%;height:auto;cursor:grab;touch-action:none}
+#fabricCanvas:active{cursor:grabbing}
+.canvas-controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.check-row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-size:14px}
+label.chk{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+label.chk input{accent-color:var(--muc);width:16px;height:16px}
+.tooltip{position:absolute;pointer-events:none;background:rgba(23,48,59,.94);color:#fff;font-size:12px;line-height:1.4;padding:6px 9px;border-radius:5px;max-width:260px;z-index:5;display:none}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:10px;font-size:13px;color:var(--mo)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.notice{font-size:13px;color:var(--mo);background:var(--nen-nhan);border-left:4px solid var(--da);padding:8px 11px;border-radius:4px;margin-top:10px}
+.notice.warn{border-left-color:var(--soi);color:var(--muc)}
+.notice.danger{border-left-color:var(--do);color:var(--muc)}
+.compare-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding:8px 10px;background:var(--nen-nhan);border:1px solid var(--vien);border-radius:6px;font-size:13px}
+.solver-bar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px dashed var(--vien);font-size:13px}
+.solver-bar select,.solver-bar input[type="number"]{font:inherit;font-size:13px;padding:5px 7px;border:1px solid var(--vien);border-radius:5px;background:#fff;color:var(--muc)}
+.solver-bar input[type="number"]{width:68px}
+
+/* Panel bên phải (3 tab tư vấn) */
+.side-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.side-tab{font-size:13px;padding:7px 8px;border:1px solid var(--vien);background:var(--nen-nhan);border-radius:6px;text-align:center}
+.side-tab[aria-selected="true"]{background:var(--da);color:#fff;border-color:var(--da)}
+.side-pane[hidden]{display:none}
+.section-title{font-size:16px;font-weight:700;margin:0 0 8px}
+.mini-table{border-collapse:collapse;width:100%;font-size:13px;margin-top:6px}
+.mini-table th,.mini-table td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--vien);vertical-align:top}
+.mini-table th{font-size:12px;color:var(--mo)}
+.so{font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--nuoc);color:var(--muc)}
+.pill.ai{background:#fdecc8;color:#7a4b00;border:1px solid #e6be6a}
+.pill.ok{background:#daf1e3;color:#175933}
+.pill.err{background:#f9dcd9;color:#8f1d15}
+
+.advice-card{border:1px solid var(--vien);border-radius:6px;padding:10px 12px;margin-top:10px;background:var(--nen-nhan)}
+.advice-card.top{border-color:var(--do);background:#fff8f7}
+.bar-bg{height:8px;background:#dfe7ea;border-radius:4px;overflow:hidden;margin:6px 0}
+.bar-fill{height:100%;background:var(--do)}
+.phase-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.phase-chip{font-size:12px;padding:4px 8px;border-radius:5px;border:1px solid var(--vien);background:#fff}
+
+/* Khung AI trò chuyện */
+.chat-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.chat-log{max-height:360px;overflow-y:auto;border:1px solid var(--vien);border-radius:6px;padding:10px;background:var(--nen-nhan);display:flex;flex-direction:column;gap:10px}
+.msg{padding:9px 11px;border-radius:7px;font-size:14px;line-height:1.5}
+.msg.user{background:var(--muc);color:#fff;align-self:flex-end;max-width:90%}
+.msg.ai{background:#fff;border:1px solid var(--vien);align-self:flex-start;width:100%}
+.msg-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:5px;font-size:11px;color:var(--mo)}
+.msg details{margin-top:6px;font-size:12px;color:var(--mo)}
+.msg pre{margin:6px 0 0;padding:8px;background:#f2f6f7;border-radius:4px;overflow-x:auto;font-size:11px;color:var(--muc)}
+.chat-form{display:flex;gap:8px;margin-top:10px}
+.chat-form input[type="text"]{flex:1;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--vien);border-radius:6px}
+.quick-qs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.quick-q{font-size:12px;font-weight:500;padding:4px 8px;border-radius:5px;border:1px solid var(--vien);background:#fff;color:var(--muc);text-align:left}
+.audit-box{margin-top:10px;font-size:12px;border:1px solid var(--vien);border-radius:6px;padding:8px 10px;background:#fff}
+
+/* CSS gốc cho Tab 2 (Minh họa "Cái hũ") — giữ nguyên bản gốc của Khôi */
+main.jar-main{max-width:1080px;margin:0 auto;padding:24px 20px 64px;font-size:17px;line-height:1.6}
+main.jar-main h1{font-size:34px;line-height:1.2;margin:0 0 8px;text-wrap:balance}
+main.jar-main h2{font-size:23px;margin:48px 0 8px}
+main.jar-main p{max-width:70ch;margin:8px 0}
+main.jar-main canvas{display:block;width:100%;height:auto}
+main.jar-main .nut{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px}
+main.jar-main label{display:inline-flex;gap:8px;align-items:center;cursor:pointer}
+main.jar-main input{accent-color:var(--muc);width:17px;height:17px}
 .buoc{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 0;padding:0;list-style:none}
 .buoc li{border-top:4px solid var(--vien);padding-top:8px;color:var(--mo);font-size:15px;line-height:1.45}
 .buoc b{display:block;font-size:17px}
 .buoc li.dang{border-color:var(--soi);color:var(--muc)}
 #tin{min-height:3.2em;margin:12px 0 0;max-width:none}
-.so{font-variant-numeric:tabular-nums}
 .hu{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center}
-table{border-collapse:collapse;width:100%;font-size:16px}
-th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--vien);vertical-align:top}
-th{font-size:14px;color:var(--mo)}
+main.jar-main table{border-collapse:collapse;width:100%;font-size:16px}
+main.jar-main th,main.jar-main td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--vien);vertical-align:top}
+main.jar-main th{font-size:14px;color:var(--mo)}
 .o{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:8px;vertical-align:-1px}
 #luoi{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
 figure{margin:0;border:1px solid var(--vien);border-radius:5px;padding:8px;background:var(--giay)}
 figure.nhat{border:3px solid var(--soi);padding:6px}
 figcaption{font-size:14px;line-height:1.45;margin-top:6px}
-li{max-width:70ch}
+main.jar-main li{max-width:70ch}
 .cuon{overflow-x:auto}
-@media(max-width:720px){.hu,.buoc{grid-template-columns:1fr}.hu svg{max-width:180px;margin:auto}#luoi{grid-template-columns:1fr 1fr}h1{font-size:27px}}
+
+@media(max-width:980px){
+  .workspace{grid-template-columns:1fr}
+  .metrics{grid-template-columns:repeat(2,minmax(130px,1fr))}
+}
+@media(max-width:720px){
+  .hu,.buoc{grid-template-columns:1fr}
+  .hu svg{max-width:180px;margin:auto}
+  #luoi{grid-template-columns:1fr 1fr}
+  main.jar-main h1{font-size:27px}
+}
 </style>
 </head>
 <body>
-<main>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <h1>Tấm vải biết nói</h1>
+      <p>Xem sơ đồ 6000 × 1500 mm · Tái sinh vải thừa · Góp ý sửa rập · AI trò chuyện tiếng Việt</p>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Chế độ hiển thị">
+      <button class="tab-btn" id="tabBtnReal" role="tab" aria-selected="true" aria-controls="panelReal">Sơ đồ thực tế (6000×1500) &amp; Lớp tư vấn</button>
+      <button class="tab-btn" id="tabBtnJar" role="tab" aria-selected="false" aria-controls="panelJar">Minh họa "Cái hũ" (bản thu nhỏ)</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ==================== TAB 1: SƠ ĐỒ THỰC TẾ 6000x1500 & LỚP TƯ VẤN (DUY) ==================== -->
+<section id="panelReal" class="tab-panel wrap" role="tabpanel" aria-labelledby="tabBtnReal">
+  <div class="khung">
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <label class="file-btn">Tải đầu vào (input.json)<input type="file" id="fileInput" accept=".json"></label>
+        <label class="file-btn">Tải lời giải (solution.json)<input type="file" id="fileSolution" accept=".json"></label>
+        <label class="file-btn phu" style="border-color:var(--vien);background:var(--nen-nhan)">Tải phương án B (so sánh)<input type="file" id="fileSolutionB" accept=".json"></label>
+        <label class="file-btn phu" style="border-color:var(--vien);background:var(--nen-nhan)">Tải chẩn đoán (diagnostics.json)<input type="file" id="fileDiag" accept=".json"></label>
+      </div>
+      <div class="toolbar-group">
+        <button class="phu" id="btnSampleGarment">Mẫu rập quần áo (có lõm &amp; áp lực)</button>
+        <button class="phu" id="btnSampleBTC">Mẫu đề thi BTC (n=2)</button>
+        <button class="chinh" id="btnExport">Xuất solution.json (chuẩn BTC)</button>
+      </div>
+    </div>
+    <div class="solver-bar" aria-label="Chạy bộ giải tự động">
+      <b>Bộ giải:</b>
+      <span id="solverStatus" class="pill ok">Sẵn sàng (BLF nhanh)</span>
+      <label style="display:inline-flex;align-items:center;gap:5px">Chế độ:
+        <select id="solverMode">
+          <option value="crystal" selected>Kết tinh (nhanh &lt;2s)</option>
+          <option value="blf">BLF (nền &lt;1s)</option>
+          <option value="solve">Toàn bộ (tối ưu WA)</option>
+        </select>
+      </label>
+      <label style="display:inline-flex;align-items:center;gap:5px">Giây:
+        <input type="number" id="solverSeconds" min="1" max="105" value="10" disabled title="Chỉ áp dụng khi chọn chế độ Toàn bộ (1–105 giây)">
+      </label>
+      <button class="chinh nho" id="btnRunSolver">Chạy bộ giải (tự xếp)</button>
+      <button class="phu nho" id="btnRunSolverB">Chạy làm Phương án B</button>
+    </div>
+    <div id="loadStatus" class="notice" aria-live="polite">Đang hiển thị bộ dữ liệu mẫu để sẵn sàng kiểm thử (chưa cần chờ bộ giải).</div>
+  </div>
+
+  <!-- Thanh chỉ số chính -->
+  <div class="metrics" aria-label="Chỉ số sơ đồ">
+    <div class="metric" id="mN"><div class="k">Số bộ hoàn chỉnh (n)</div><div class="v">—</div><div class="sub"></div></div>
+    <div class="metric" id="mWA"><div class="k">Diện tích vải thừa (WA)</div><div class="v">—</div><div class="sub"></div></div>
+    <div class="metric" id="mUtil"><div class="k">Tỉ lệ sử dụng vải</div><div class="v">—</div><div class="sub"></div></div>
+    <div class="metric" id="mUB"><div class="k">Cận trên lý thuyết (n_max)</div><div class="v">—</div><div class="sub"></div></div>
+    <div class="metric" id="mCheck"><div class="k">Kiểm tra cơ bản</div><div class="v">—</div><div class="sub"></div></div>
+  </div>
+
+  <div class="workspace">
+    <!-- Cột trái: Canvas sơ đồ 6000x1500 -->
+    <div class="khung" style="margin-top:0">
+      <div class="canvas-controls">
+        <div class="check-row">
+          <label class="chk"><input type="checkbox" id="chkWaste" checked> Tô vải thừa &amp; hình chữ nhật lớn nhất</label>
+          <label class="chk"><input type="checkbox" id="chkHeat" checked> Bản đồ nhiệt áp lực (n+1)</label>
+          <label class="chk"><input type="checkbox" id="chkVoice" checked> Cho mảnh lên tiếng</label>
+          <label class="chk"><input type="checkbox" id="chkGrid" checked> Lưới 500 mm</label>
+        </div>
+        <div class="toolbar-group">
+          <select id="colorMode" aria-label="Cách tô màu mảnh" style="font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--vien);border-radius:5px">
+            <option value="size">Màu theo kích thước (đá/sỏi/cát)</option>
+            <option value="set">Màu theo số bộ (set_id)</option>
+          </select>
+          <button class="nho phu" id="btnZoomIn" title="Phóng to">+</button>
+          <button class="nho phu" id="btnZoomOut" title="Thu nhỏ">−</button>
+          <button class="nho phu" id="btnZoomReset">Vừa khung</button>
+        </div>
+      </div>
+
+      <div class="canvas-box">
+        <canvas id="fabricCanvas" width="1200" height="360" role="img" aria-label="Sơ đồ cắt vải 6000 x 1500 mm"></canvas>
+        <div id="canvasTooltip" class="tooltip"></div>
+      </div>
+
+      <div id="compareBar" class="compare-bar" hidden>
+        <b>Nhiều phương án cùng số bộ:</b>
+        <button class="nho chinh" id="btnPlanA">Phương án A</button>
+        <button class="nho phu" id="btnPlanB">Phương án B</button>
+        <span id="compareSummary" class="so"></span>
+      </div>
+
+      <div class="legend">
+        <span><i class="dot" style="background:var(--da)"></i>Mảnh lớn (Đá)</span>
+        <span><i class="dot" style="background:var(--soi)"></i>Mảnh vừa (Sỏi)</span>
+        <span><i class="dot" style="background:var(--cat)"></i>Mảnh nhỏ / hình tròn (Cát)</span>
+        <span><i class="dot" style="background:var(--nuoc);border:1px solid #6b99ab"></i>Vùng vải thừa</span>
+        <span><i class="dot" style="background:transparent;border:2px dashed var(--xanh-la)"></i>Hình chữ nhật lớn nhất (khe ≥ 1 mm)</span>
+        <span><i class="dot" style="background:var(--do)"></i>Mảnh chịu áp lực tắc (n+1)</span>
+      </div>
+      <div class="notice">
+        Hệ tọa độ đúng đề thi: gốc <b>(0, 0) ở góc dưới-trái</b>, trục x sang phải (0–6000 mm), trục y hướng lên (0–1500 mm). Kéo để di chuyển, cuộn chuột để phóng to/thu nhỏ.
+      </div>
+    </div>
+
+    <!-- Cột phải: Lớp tư vấn 3 tab -->
+    <aside class="khung" style="margin-top:0">
+      <div class="side-tabs" role="tablist" aria-label="Lớp tư vấn Tấm vải biết nói">
+        <button class="side-tab" id="sideBtnWaste" role="tab" aria-selected="true" aria-controls="sideWaste">1. Vải thừa</button>
+        <button class="side-tab" id="sideBtnAdvice" role="tab" aria-selected="false" aria-controls="sideAdvice">2. Góp ý sửa rập</button>
+        <button class="side-tab" id="sideBtnChat" role="tab" aria-selected="false" aria-controls="sideChat">3. AI trò chuyện</button>
+      </div>
+
+      <!-- Tab phụ 1: Vải thừa (Mốc 23/12) -->
+      <div id="sideWaste" class="side-pane" role="tabpanel" aria-labelledby="sideBtnWaste">
+        <h3 class="section-title">Phân tích &amp; Tái sinh vải thừa</h3>
+        <p style="font-size:13px;color:var(--mo);margin:0 0 8px">
+          Tìm top hình chữ nhật trống lớn nhất (lưới 5 mm) và <b>hậu kiểm hình học vector khoảng cách ≥ 1 mm</b> tới mọi cạnh đa giác và hình tròn.
+        </p>
+        <div id="wasteRectsBox"></div>
+        <h4 style="font-size:14px;margin:14px 0 4px">Gợi ý phụ kiện cắt thêm được (xoay 0° / 90°)</h4>
+        <div id="accessoryBox"></div>
+      </div>
+
+      <!-- Tab phụ 2: Góp ý sửa rập (Mốc 25/12) -->
+      <div id="sideAdvice" class="side-pane" role="tabpanel" aria-labelledby="sideBtnAdvice" hidden>
+        <h3 class="section-title">Mảnh gây tắc &amp; Góp ý sửa rập (n + 1)</h3>
+        <div class="notice warn" style="margin-top:0">
+          <b>Nguyên tắc tách biệt:</b> Góp ý sửa rập thuộc lớp tư vấn, <b>không làm thay đổi file bài nộp rập gốc gửi BTC</b>. Cạnh may ghép phải được người thiết kế khóa hoặc sửa đồng bộ.
+        </div>
+        <div id="phaseHistoryBox" class="phase-row"></div>
+        <div id="adviceListBox"></div>
+        <details style="margin-top:12px;font-size:12px;color:var(--mo)">
+          <summary style="cursor:pointer;font-weight:600">Định dạng dữ liệu chẩn đoán (diagnostics.json)</summary>
+          <pre style="background:#f2f6f7;padding:8px;border-radius:5px;overflow-x:auto;color:var(--muc)">{
+  "attempted_n": 6,
+  "min_overlap_mm2": 384.2,
+  "bottleneck_pieces": [
+    {
+      "piece_id": "than_ao",
+      "pressure_score": 0.91,
+      "overlap_mm2": 196.5,
+      "conflict_bbox": [3560, 0, 4490, 1340],
+      "suggested_delta_mm": -3.5,
+      "verified_plus_one": true,
+      "note": "Thu hẹp 3.5 mm dọc cạnh sườn (cần khóa cạnh may ghép)."
+    }
+  ]
+}</pre>
+        </details>
+      </div>
+
+      <!-- Tab phụ 3: AI trò chuyện tiếng Việt (Mốc 25/12) -->
+      <div id="sideChat" class="side-pane" role="tabpanel" aria-labelledby="sideBtnChat" hidden>
+        <div class="chat-head">
+          <h3 class="section-title" style="margin:0">AI trò chuyện tiếng Việt</h3>
+          <span id="proxyStatus" class="pill">Chế độ Cục bộ (Offline)</span>
+        </div>
+        <div class="notice" style="margin:0 0 8px">
+          <b>Minh bạch AI (Luật 134/2025/QH15):</b> Bạn đang trao đổi với trợ lý AI giải thích số liệu sơ đồ. Mọi câu trả lời đều gắn nhãn <b>"Nội dung do AI tạo"</b>, đính kèm số liệu gốc và qua bộ hậu kiểm chống bịa số.
+        </div>
+        <div class="check-row" style="margin-bottom:8px;font-size:13px">
+          <label class="chk"><input type="checkbox" id="chkOfflineOnly"> Chỉ xử lý cục bộ (không gọi API ngoài)</label>
+          <button class="nho phu" id="btnRun10Tests">Kiểm thử 10 câu hỏi mẫu</button>
+        </div>
+
+        <div id="chatLog" class="chat-log" aria-live="polite"></div>
+
+        <form id="chatForm" class="chat-form">
+          <input type="text" id="chatInput" placeholder="Hỏi tiếng Việt, vd: Sơ đồ xếp được mấy bộ?" autocomplete="off">
+          <button type="submit" class="chinh">Gửi</button>
+        </form>
+
+        <div class="quick-qs" id="quickQuestions" aria-label="10 câu hỏi mẫu"></div>
+        <div id="auditResult" class="audit-box" hidden></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ==================== TAB 2: MINH HỌA "CÁI HŨ" (BẢN GỐC CỦA KHÔI — GIỮ NGUYÊN) ==================== -->
+<section id="panelJar" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnJar" hidden>
+<main class="jar-main">
 <h1>Tấm vải như một cái hũ, các mảnh rập tự chen chỗ cho nhau</h1>
 <p>Đá, sỏi, cát được lắc trong hũ sẽ lấp vào khe của nhau. Bấm <b>Chạy</b> để xem một bộ xếp thu nhỏ làm đúng việc đó với các mảnh rập.</p>
 
@@ -104,7 +392,1582 @@ li{max-width:70ch}
 </ul>
 <p style="color:var(--mo);font-size:15px">Đây là mô hình thu nhỏ: vải 300 × 150 đơn vị, bộ rập tự vẽ, khe 1 đơn vị. Nó không dùng dữ liệu của BTC và không phải bộ giải dự thi.</p>
 </main>
+</section>
 
+<!-- ==================== LÕI XỬ LÝ SƠ ĐỒ 6000x1500, VẢI THỪA, SỬA RẬP & AI (DUY) ==================== -->
+<script id="web-core">
+(function(global) {
+  'use strict';
+
+  const AI_LABEL = 'Nội dung do AI tạo';
+  const GAP_MM = 1.0;
+
+  const ACCESSORIES = [
+    { id: 'tote', name: 'Túi tote vải', w: 420, h: 360 },
+    { id: 'drawstring', name: 'Túi dây rút', w: 300, h: 250 },
+    { id: 'bandana', name: 'Khăn vuông', w: 250, h: 250 },
+    { id: 'headband', name: 'Băng đô vải', w: 450, h: 80 },
+    { id: 'mask', name: 'Khẩu trang vải', w: 220, h: 140 },
+    { id: 'pouch', name: 'Ví phụ kiện nhỏ', w: 180, h: 120 }
+  ];
+
+  const SAMPLE_QUESTIONS_10 = [
+    'Sơ đồ này xếp được bao nhiêu bộ và diện tích vải thừa là bao nhiêu?',
+    'Tỉ lệ sử dụng vải hiện tại đạt bao nhiêu phần trăm?',
+    'Cận trên lý thuyết là bao nhiêu bộ và còn cách bao nhiêu bộ?',
+    'Vì sao chưa xếp thêm được bộ tiếp theo?',
+    'Mảnh nào đang gây tắc nhiều nhất?',
+    'Nếu sửa mảnh gây tắc thì cần chỉnh khoảng bao nhiêu mm và cần lưu ý gì?',
+    'Hình chữ nhật vải thừa lớn nhất có kích thước bao nhiêu?',
+    'Phần vải thừa này cắt thêm được những phụ kiện gì, số lượng bao nhiêu?',
+    'Giá tiền vải tiết kiệm được là bao nhiêu triệu đồng?',
+    'Góp ý sửa rập có làm thay đổi file bài nộp chấm điểm BTC không?'
+  ];
+
+  function computePieceArea(piece) {
+    if (piece.radius != null) return Math.PI * piece.radius * piece.radius;
+    const v = piece.vertices || [];
+    let s = 0;
+    for (let i = 0; i < v.length; i++) {
+      const a = v[i], b = v[(i + 1) % v.length];
+      s += a[0] * b[1] - b[0] * a[1];
+    }
+    return Math.abs(s) * 0.5;
+  }
+
+  function computeSetArea(pieces) {
+    return (pieces || []).reduce((acc, p) => acc + computePieceArea(p) * (p.quantity || 1), 0);
+  }
+
+  // Khớp 100% công thức trong solver/src/main.rs của Trung (tránh làm cận trên sai thấp với đa giác lõm)
+  function computeUpperBound(pieces, L = 6000, W = 1500) {
+    const area = computeSetArea(pieces);
+    if (area <= 0) return 0;
+    let extra = 0;
+    for (const p of pieces || []) {
+      const qty = p.quantity || 1;
+      let gain = 0;
+      if (p.radius != null) {
+        gain = Math.PI * (p.radius + 0.25);
+      } else {
+        const v = p.vertices || [];
+        const m = v.length;
+        let perimeter = 0;
+        let convex = true;
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        for (let i = 0; i < m; i++) {
+          const [a, b] = v[i];
+          const [c, d] = v[(i + 1) % m];
+          const [x, y] = v[(i + 2) % m];
+          perimeter += Math.hypot(c - a, d - b);
+          if ((c - a) * (y - d) < (d - b) * (x - c) - 1e-12) convex = false;
+          if (a < minX) minX = a;
+          if (a > maxX) maxX = a;
+          if (b < minY) minY = b;
+          if (b > maxY) maxY = b;
+        }
+        const span = Math.max(maxX - minX, maxY - minY);
+        gain = (convex ? 0.5 * perimeter : span) + Math.PI * 0.25;
+      }
+      extra += gain * qty;
+    }
+    const raw = (L * W) / area;
+    const withGap = ((L + 1) * (W + 1)) / (area + extra);
+    return Math.floor(Math.min(raw, withGap) + 1e-9);
+  }
+
+  function evaluateSolution(inputSpec, solutionSpec) {
+    const L = Number(inputSpec.L || 6000);
+    const W = Number(inputSpec.W || 1500);
+    const pieces = inputSpec.pieces || [];
+    const placements = (solutionSpec && solutionSpec.placements) || [];
+    const pieceMap = new Map(pieces.map(p => [String(p.id), p]));
+    const setArea = computeSetArea(pieces);
+    const upperBound = computeUpperBound(pieces, L, W);
+
+    const bySet = new Map();
+    const warnings = [];
+    for (const pl of placements) {
+      const sid = pl.set_id;
+      if (!bySet.has(sid)) bySet.set(sid, new Map());
+      const counts = bySet.get(sid);
+      const pid = String(pl.piece_id);
+      counts.set(pid, (counts.get(pid) || 0) + 1);
+      const def = pieceMap.get(pid);
+      if (!def) {
+        warnings.push(`Không tìm thấy loại mảnh "${pid}" trong đầu vào.`);
+        continue;
+      }
+      if (def.radius != null) {
+        const c = pl.center;
+        if (!c || c[0] - def.radius < -1e-6 || c[0] + def.radius > L + 1e-6 || c[1] - def.radius < -1e-6 || c[1] + def.radius > W + 1e-6) {
+          warnings.push(`Hình tròn ${pid} (bộ ${sid}) vượt ngoài khung vải.`);
+        }
+      } else {
+        const vs = pl.vertices || [];
+        if (vs.length !== (def.vertices || []).length) {
+          warnings.push(`Mảnh ${pid} (bộ ${sid}) sai số lượng đỉnh.`);
+        }
+        for (const pt of vs) {
+          if (pt[0] < -1e-6 || pt[0] > L + 1e-6 || pt[1] < -1e-6 || pt[1] > W + 1e-6) {
+            warnings.push(`Mảnh ${pid} (bộ ${sid}) có đỉnh vượt khung vải.`);
+            break;
+          }
+        }
+      }
+    }
+
+    let completeSets = 0;
+    for (const [sid, counts] of bySet.entries()) {
+      let ok = true;
+      for (const def of pieces) {
+        const got = counts.get(String(def.id)) || 0;
+        if (got !== (def.quantity || 1)) {
+          ok = false;
+          warnings.push(`Bộ ${sid}: mảnh ${def.id} có ${got}/${def.quantity} chiếc.`);
+        }
+      }
+      if (ok) completeSets++;
+    }
+
+    const fabricArea = L * W;
+    const waMm2 = Math.max(0, fabricArea - completeSets * setArea);
+    const utilPct = fabricArea > 0 ? (completeSets * setArea / fabricArea) * 100 : 0;
+    const piecesPerSet = pieces.reduce((s, p) => s + (p.quantity || 1), 0);
+
+    return {
+      L, W,
+      n: completeSets,
+      totalSetsListed: bySet.size,
+      upperBound,
+      gapToUpper: Math.max(0, upperBound - completeSets),
+      setArea,
+      waMm2,
+      waM2: waMm2 / 1e6,
+      utilPct,
+      pieceTypesCount: pieces.length,
+      piecesPerSet,
+      totalPiecesPlaced: placements.length,
+      basicOk: warnings.length === 0,
+      warnings
+    };
+  }
+
+  // ---- Hình học vector chính xác cho kiểm chứng hình chữ nhật vải thừa ----
+  function pointToSegDist(px, py, ax, ay, bx, by) {
+    const dx = bx - ax, dy = by - ay;
+    const len2 = dx * dx + dy * dy;
+    if (len2 <= 1e-18) return Math.hypot(px - ax, py - ay);
+    const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / len2));
+    return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+  }
+
+  function pointInPoly(px, py, poly) {
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const xi = poly[i][0], yi = poly[i][1];
+      const xj = poly[j][0], yj = poly[j][1];
+      if (((yi > py) !== (yj > py)) && (px < ((xj - xi) * (py - yi)) / (yj - yi) + xi)) {
+        inside = !inside;
+      }
+    }
+    return inside;
+  }
+
+  function segsIntersect(a1, a2, b1, b2) {
+    const cross = (o, p, q) => (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0]);
+    const onSeg = (o, p, q) =>
+      p[0] >= Math.min(o[0], q[0]) - 1e-12 && p[0] <= Math.max(o[0], q[0]) + 1e-12 &&
+      p[1] >= Math.min(o[1], q[1]) - 1e-12 && p[1] <= Math.max(o[1], q[1]) + 1e-12;
+    const d1 = cross(b1, b2, a1), d2 = cross(b1, b2, a2);
+    const d3 = cross(a1, a2, b1), d4 = cross(a1, a2, b2);
+    if (((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0))) return true;
+    if (Math.abs(d1) <= 1e-12 && onSeg(b1, a1, b2)) return true;
+    if (Math.abs(d2) <= 1e-12 && onSeg(b1, a2, b2)) return true;
+    if (Math.abs(d3) <= 1e-12 && onSeg(a1, b1, a2)) return true;
+    if (Math.abs(d4) <= 1e-12 && onSeg(a1, b2, a2)) return true;
+    return false;
+  }
+
+  function rectToPlacementDist(rect, pl, radiiMap) {
+    const rx1 = rect.x, ry1 = rect.y, rx2 = rect.x + rect.w, ry2 = rect.y + rect.h;
+    if (pl.center != null) {
+      const cx = pl.center[0], cy = pl.center[1];
+      const r = radiiMap.get(String(pl.piece_id)) || 0;
+      const qx = Math.max(rx1, Math.min(cx, rx2));
+      const qy = Math.max(ry1, Math.min(cy, ry2));
+      return Math.max(0, Math.hypot(cx - qx, cy - qy) - r);
+    }
+    const vs = pl.vertices || [];
+    if (vs.length < 3) return Infinity;
+    // Bbox lọc nhanh
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const p of vs) {
+      if (p[0] < minX) minX = p[0];
+      if (p[0] > maxX) maxX = p[0];
+      if (p[1] < minY) minY = p[1];
+      if (p[1] > maxY) maxY = p[1];
+    }
+    const bdx = Math.max(0, rx1 - maxX, minX - rx2);
+    const bdy = Math.max(0, ry1 - maxY, minY - ry2);
+    if (bdx * bdx + bdy * bdy >= 4) return Math.hypot(bdx, bdy);
+
+    const rc = [[rx1, ry1], [rx2, ry1], [rx2, ry2], [rx1, ry2]];
+    const redges = [[rc[0], rc[1]], [rc[1], rc[2]], [rc[2], rc[3]], [rc[3], rc[0]]];
+    for (const p of vs) {
+      if (p[0] >= rx1 && p[0] <= rx2 && p[1] >= ry1 && p[1] <= ry2) return 0;
+    }
+    for (const c of rc) {
+      if (pointInPoly(c[0], c[1], vs)) return 0;
+    }
+    let minD = Infinity;
+    for (let i = 0; i < vs.length; i++) {
+      const p1 = vs[i], p2 = vs[(i + 1) % vs.length];
+      for (const [e1, e2] of redges) {
+        if (segsIntersect(p1, p2, e1, e2)) return 0;
+        minD = Math.min(
+          minD,
+          pointToSegDist(p1[0], p1[1], e1[0], e1[1], e2[0], e2[1]),
+          pointToSegDist(p2[0], p2[1], e1[0], e1[1], e2[0], e2[1]),
+          pointToSegDist(e1[0], e1[1], p1[0], p1[1], p2[0], p2[1]),
+          pointToSegDist(e2[0], e2[1], p1[0], p1[1], p2[0], p2[1])
+        );
+      }
+    }
+    return minD;
+  }
+
+  function verifyRectVectorClearance(rect, inputSpec, solutionSpec, minGap = GAP_MM) {
+    const L = Number(inputSpec.L || 6000), W = Number(inputSpec.W || 1500);
+    if (rect.x < -1e-6 || rect.y < -1e-6 || rect.x + rect.w > L + 1e-6 || rect.y + rect.h > W + 1e-6 || rect.w <= 0 || rect.h <= 0) {
+      return { ok: false, minClearance: 0 };
+    }
+    const radiiMap = new Map((inputSpec.pieces || []).filter(p => p.radius != null).map(p => [String(p.id), Number(p.radius)]));
+    let minClearance = Infinity;
+    for (const pl of (solutionSpec && solutionSpec.placements) || []) {
+      const d = rectToPlacementDist(rect, pl, radiiMap);
+      if (d < minClearance) minClearance = d;
+      if (minClearance < minGap - 1e-6) return { ok: false, minClearance };
+    }
+    return { ok: true, minClearance: Number.isFinite(minClearance) ? minClearance : Math.min(L, W) };
+  }
+
+  // ---- Phân tích vải thừa (Lưới 5mm + Largest Empty Rectangle + Hậu kiểm vector) ----
+  function analyzeWaste(inputSpec, solutionSpec, cellMm = 5, maxRects = 4) {
+    const L = Number(inputSpec.L || 6000), W = Number(inputSpec.W || 1500);
+    const cols = Math.ceil(L / cellMm);
+    const rows = Math.ceil(W / cellMm);
+    const occ = new Uint8Array(rows * cols);
+    const radiiMap = new Map((inputSpec.pieces || []).filter(p => p.radius != null).map(p => [String(p.id), Number(p.radius)]));
+    const pad = GAP_MM + cellMm * 0.6;
+
+    for (const pl of (solutionSpec && solutionSpec.placements) || []) {
+      if (pl.center != null) {
+        const cx = pl.center[0], cy = pl.center[1];
+        const r = (radiiMap.get(String(pl.piece_id)) || 0) + pad;
+        const c0 = Math.max(0, Math.floor((cx - r) / cellMm));
+        const c1 = Math.min(cols - 1, Math.floor((cx + r) / cellMm));
+        const r0 = Math.max(0, Math.floor((cy - r) / cellMm));
+        const r1 = Math.min(rows - 1, Math.floor((cy + r) / cellMm));
+        const r2 = r * r;
+        for (let ry = r0; ry <= r1; ry++) {
+          const wy = (ry + 0.5) * cellMm;
+          for (let cxI = c0; cxI <= c1; cxI++) {
+            const wx = (cxI + 0.5) * cellMm;
+            if ((wx - cx) * (wx - cx) + (wy - cy) * (wy - cy) <= r2) {
+              occ[ry * cols + cxI] = 1;
+            }
+          }
+        }
+      } else {
+        const vs = pl.vertices || [];
+        if (vs.length < 3) continue;
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        for (const p of vs) {
+          if (p[0] < minX) minX = p[0];
+          if (p[0] > maxX) maxX = p[0];
+          if (p[1] < minY) minY = p[1];
+          if (p[1] > maxY) maxY = p[1];
+        }
+        const r0 = Math.max(0, Math.floor((minY - pad) / cellMm));
+        const r1 = Math.min(rows - 1, Math.floor((maxY + pad) / cellMm));
+        // Scanline tô ruột đa giác
+        for (let ry = r0; ry <= r1; ry++) {
+          const wy = (ry + 0.5) * cellMm;
+          const xs = [];
+          for (let i = 0, j = vs.length - 1; i < vs.length; j = i++) {
+            const xi = vs[i][0], yi = vs[i][1], xj = vs[j][0], yj = vs[j][1];
+            if ((yi > wy) !== (yj > wy)) {
+              xs.push(xi + ((wy - yi) * (xj - xi)) / (yj - yi));
+            }
+          }
+          xs.sort((a, b) => a - b);
+          for (let k = 0; k + 1 < xs.length; k += 2) {
+            const c0 = Math.max(0, Math.floor((xs[k] - pad) / cellMm));
+            const c1 = Math.min(cols - 1, Math.floor((xs[k + 1] + pad) / cellMm));
+            for (let cxI = c0; cxI <= c1; cxI++) occ[ry * cols + cxI] = 1;
+          }
+        }
+        // Đệm thêm dọc theo các cạnh (đảm bảo khe 1 mm)
+        const cPad = Math.ceil(pad / cellMm);
+        for (let i = 0; i < vs.length; i++) {
+          const p1 = vs[i], p2 = vs[(i + 1) % vs.length];
+          const steps = Math.max(1, Math.ceil(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / (cellMm * 0.7)));
+          for (let s = 0; s <= steps; s++) {
+            const t = s / steps;
+            const px = p1[0] + (p2[0] - p1[0]) * t;
+            const py = p1[1] + (p2[1] - p1[1]) * t;
+            const gc = Math.floor(px / cellMm), gr = Math.floor(py / cellMm);
+            for (let dr = -cPad; dr <= cPad; dr++) {
+              const nr = gr + dr;
+              if (nr < 0 || nr >= rows) continue;
+              for (let dc = -cPad; dc <= cPad; dc++) {
+                const nc = gc + dc;
+                if (nc >= 0 && nc < cols) occ[nr * cols + nc] = 1;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    const work = new Uint8Array(occ);
+    const rects = [];
+    const heights = new Int32Array(cols);
+    const stack = new Int32Array(cols + 1);
+
+    for (let pick = 0; pick < maxRects; pick++) {
+      heights.fill(0);
+      let bestArea = 0;
+      let best = null;
+      for (let r = 0; r < rows; r++) {
+        const rowOff = r * cols;
+        for (let c = 0; c < cols; c++) {
+          heights[c] = work[rowOff + c] === 0 ? heights[c] + 1 : 0;
+        }
+        let sp = 0;
+        for (let c = 0; c <= cols; c++) {
+          const curH = c === cols ? 0 : heights[c];
+          while (sp > 0 && curH < heights[stack[sp - 1]]) {
+            const h = heights[stack[--sp]];
+            const left = sp === 0 ? 0 : stack[sp - 1] + 1;
+            const w = c - left;
+            const area = w * h;
+            if (area > bestArea) {
+              bestArea = area;
+              best = { c0: left, r0: r - h + 1, cw: w, rh: h };
+            }
+          }
+          stack[sp++] = c;
+        }
+      }
+      if (!best) break;
+      const rw = best.cw * cellMm;
+      const rh = best.rh * cellMm;
+      if (rw < 80 || rh < 80) break;
+
+      // Đánh dấu đã chọn để tìm vùng lớn tiếp theo không chồng lên nhau
+      for (let rr = best.r0; rr < best.r0 + best.rh; rr++) {
+        const off = rr * cols;
+        for (let cc = best.c0; cc < best.c0 + best.cw; cc++) work[off + cc] = 1;
+      }
+
+      // Hậu kiểm hình học vector: co biên 1mm tối đa 5 lần nếu quá sát cạnh mảnh
+      let cand = {
+        x: best.c0 * cellMm,
+        y: best.r0 * cellMm,
+        w: Math.min(rw, L - best.c0 * cellMm),
+        h: Math.min(rh, W - best.r0 * cellMm)
+      };
+      let check = verifyRectVectorClearance(cand, inputSpec, solutionSpec, GAP_MM);
+      for (let shrink = 0; !check.ok && shrink < 6; shrink++) {
+        const step = 2;
+        const nx = cand.x > 0 ? cand.x + step : 0;
+        const ny = cand.y > 0 ? cand.y + step : 0;
+        const nx2 = cand.x + cand.w < L ? cand.x + cand.w - step : L;
+        const ny2 = cand.y + cand.h < W ? cand.y + cand.h - step : W;
+        if (nx2 - nx < 80 || ny2 - ny < 80) break;
+        cand = { x: nx, y: ny, w: nx2 - nx, h: ny2 - ny };
+        check = verifyRectVectorClearance(cand, inputSpec, solutionSpec, GAP_MM);
+      }
+
+      if (check.ok) {
+        rects.push({
+          x: Math.round(cand.x),
+          y: Math.round(cand.y),
+          w: Math.round(cand.w),
+          h: Math.round(cand.h),
+          area_mm2: Math.round(cand.w * cand.h),
+          vector_verified: true,
+          min_clearance_mm: Number(check.minClearance.toFixed(2))
+        });
+      }
+    }
+
+    const suggestions = suggestAccessories(rects);
+    return { rects, suggestions, grid: { occ, cols, rows, cellMm } };
+  }
+
+  function suggestAccessories(rects) {
+    if (!rects || !rects.length) return [];
+    const results = [];
+    for (const acc of ACCESSORIES) {
+      let totalCount = 0;
+      let bestOrientation = '0°';
+      for (const r of rects) {
+        const c0 = Math.floor((r.w + 1) / (acc.w + 1)) * Math.floor((r.h + 1) / (acc.h + 1));
+        const c90 = Math.floor((r.w + 1) / (acc.h + 1)) * Math.floor((r.h + 1) / (acc.w + 1));
+        if (c90 > c0) {
+          totalCount += c90;
+          if (r === rects[0]) bestOrientation = '90°';
+        } else {
+          totalCount += c0;
+        }
+      }
+      if (totalCount > 0) {
+        results.push({
+          id: acc.id,
+          name: acc.name,
+          w: acc.w,
+          h: acc.h,
+          count: totalCount,
+          orientation: bestOrientation
+        });
+      }
+    }
+    results.sort((a, b) => (b.count * b.w * b.h) - (a.count * a.w * a.h));
+    return results;
+  }
+
+  // ---- AI trò chuyện tiếng Việt: Chống bịa số 3 lớp (đồng bộ với chat_proxy.py) ----
+  function stripAccents(str) {
+    return String(str || '')
+      .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+      .normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+
+  function buildFacts(metrics, waste, diagnostics) {
+    return {
+      L: metrics.L,
+      W: metrics.W,
+      n: metrics.n,
+      upper_bound: metrics.upperBound,
+      gap_to_upper: metrics.gapToUpper,
+      piece_set_area_mm2: Number(metrics.setArea.toFixed(2)),
+      wa_mm2: Number(metrics.waMm2.toFixed(2)),
+      wa_m2: Number(metrics.waM2.toFixed(4)),
+      utilization_pct: Number(metrics.utilPct.toFixed(2)),
+      piece_types_count: metrics.pieceTypesCount,
+      pieces_per_set: metrics.piecesPerSet,
+      total_pieces_placed: metrics.totalPiecesPlaced,
+      largest_empty_rects: (waste && waste.rects) ? waste.rects : [],
+      accessory_suggestions: (waste && waste.suggestions) ? waste.suggestions : [],
+      diagnostics: diagnostics || null
+    };
+  }
+
+  function collectAllowedNumbers(facts) {
+    const allowed = new Set([
+      0, 1, 2, 3, 90,
+      facts.L, facts.W, facts.n, facts.n + 1,
+      facts.upper_bound, facts.gap_to_upper,
+      facts.piece_set_area_mm2, facts.wa_mm2, facts.wa_m2,
+      facts.utilization_pct, facts.piece_types_count,
+      facts.pieces_per_set, facts.total_pieces_placed
+    ]);
+    const walk = v => {
+      if (v == null || typeof v === 'boolean') return;
+      if (typeof v === 'number' && Number.isFinite(v)) {
+        allowed.add(v);
+        allowed.add(Math.abs(v));
+        allowed.add(Number((v / 10).toFixed(2)));
+        allowed.add(Number((v / 1e6).toFixed(4)));
+        if (v >= 0 && v <= 1) allowed.add(Number((v * 100).toFixed(2)));
+      } else if (typeof v === 'string') {
+        const m = v.match(/\d+(?:\.\d+)?/g);
+        if (m) m.forEach(tok => allowed.add(Number(tok)));
+      } else if (Array.isArray(v)) {
+        v.forEach(walk);
+      } else if (typeof v === 'object') {
+        Object.values(v).forEach(walk);
+      }
+    };
+    walk(facts.largest_empty_rects);
+    walk(facts.accessory_suggestions);
+    walk(facts.diagnostics);
+    return Array.from(allowed).filter(x => Number.isFinite(x));
+  }
+
+  function parseNumberToken(tok) {
+    const c = tok.trim().replace(/[.,;:]+$/, '');
+    if (!c) return null;
+    if (/^\d{1,3}(?:\.\d{3})+,\d+$/.test(c)) return Number(c.replace(/\./g, '').replace(',', '.'));
+    if (/^\d{1,3}(?:,\d{3})+\.\d+$/.test(c)) return Number(c.replace(/,/g, ''));
+    if (/^\d{1,3}(?:[.,]\d{3})+$/.test(c)) return Number(c.replace(/[.,]/g, ''));
+    if (c.includes(',') && !c.includes('.')) return Number(c.replace(',', '.'));
+    const num = Number(c);
+    return Number.isFinite(num) ? num : null;
+  }
+
+  function verifyNumericGrounding(answerText, facts) {
+    const allowed = collectAllowedNumbers(facts);
+    const sanitized = String(answerText || '')
+      .replace(/\b[A-Za-z_]+\d+\b/g, ' ')
+      .replace(/\b(?:mm|cm|m)\^?2\b/g, ' ')
+      .replace(/Luật\s+[\w/\-]+/gi, ' ');
+    const tokens = sanitized.match(/(?<![A-Za-z0-9_])\d+(?:[.,]\d+)*(?![A-Za-z0-9_])/g) || [];
+    const ungrounded = [];
+    for (const tok of tokens) {
+      const val = parseNumberToken(tok);
+      if (val == null) continue;
+      const ok = allowed.some(a => Math.abs(val - a) <= Math.max(0.06, Math.abs(a) * 0.005));
+      if (!ok) ungrounded.push(tok);
+    }
+    return { ok: ungrounded.length === 0, ungrounded };
+  }
+
+  function answerOffline(question, facts) {
+    const q = stripAccents(question);
+    const n = facts.n, ub = facts.upper_bound, gap = facts.gap_to_upper;
+    const waMm2 = facts.wa_mm2.toFixed(2), waM2 = facts.wa_m2.toFixed(4);
+    const util = facts.utilization_pct.toFixed(2), setArea = facts.piece_set_area_mm2.toFixed(2);
+    const rects = facts.largest_empty_rects || [];
+    const accs = facts.accessory_suggestions || [];
+    const diag = facts.diagnostics || {};
+    const bns = diag.bottleneck_pieces || [];
+
+    if (/(gia tien|bao nhieu tien|trieu|vnd|dong|chi phi|doanh thu|loi nhuan|tiet kiem duoc bao nhieu)/.test(q)) {
+      return `Hệ thống chưa có đơn giá vải hoặc chi phí sản xuất trong dữ liệu đầu vào nên không thể tính ra số tiền tiết kiệm. Theo số liệu hình học đo được hiện tại, sơ đồ xếp được ${n} bộ hoàn chỉnh, tỉ lệ sử dụng vải đạt ${util}% và diện tích vải thừa WA là ${waMm2} mm² (${waM2} m²).`;
+    }
+    if (/(bai nop|cham diem|btc|thay doi file|rap goc)/.test(q)) {
+      return 'Không. Bài nộp chính thức gửi BTC luôn dùng rập gốc và chỉ xuất file solution.json đã qua kiểm tra hình học vector. Toàn bộ góp ý sửa rập, tái sinh vải thừa và AI trò chuyện đều thuộc lớp tư vấn tách riêng và chỉ áp dụng khi người thiết kế phê duyệt.';
+    }
+    if (/(phu kien|cat them|tai sinh|tui|bang do|khau trang)/.test(q)) {
+      if (!accs.length) return 'Hiện chưa có gợi ý phụ kiện phù hợp vì các hình chữ nhật trống tìm được trên phần vải thừa nhỏ hơn kích thước danh mục phụ kiện hiện có.';
+      const items = accs.slice(0, 3).map(a => `${a.name} (${a.w} × ${a.h} mm): cắt được ${a.count} chiếc`).join(', ');
+      const r0 = rects[0];
+      const extra = r0 ? ` Dựa trên hình chữ nhật trống lớn nhất kích thước ${r0.w} × ${r0.h} mm (đã kiểm chứng khe >= 1 mm).` : '';
+      return `Từ phần vải thừa hiện tại, hệ thống gợi ý các phụ kiện sau: ${items}.${extra}`;
+    }
+    if (/(hinh chu nhat|vung trong|kich thuoc vai thua|phan vai thua lon nhat)/.test(q)) {
+      if (!rects.length) return `Diện tích vải thừa tổng cộng WA = ${waMm2} mm² (${waM2} m²), nhưng chưa tìm thấy hình chữ nhật trống đủ lớn tách biệt với khe >= 1 mm.`;
+      const r0 = rects[0];
+      return `Hình chữ nhật vải thừa lớn nhất (đã kiểm chứng khoảng cách vector >= 1 mm tới mọi mảnh) có kích thước ${r0.w} × ${r0.h} mm, diện tích ${r0.area_mm2} mm². Tổng cộng hệ thống tìm thấy ${rects.length} vùng chữ nhật trống lớn có thể tái sử dụng.`;
+    }
+    if (/(sua|chinh|bao nhieu mm|thu nho|canh may|gop y)/.test(q)) {
+      if (!bns.length) return 'Chưa có dữ liệu chẩn đoán lần thử n + 1 (diagnostics.json) từ bộ giải nên hệ thống chưa có đề xuất chỉnh sửa rập cụ thể. Lưu ý: mọi chỉnh sửa rập đều phải do người thiết kế khóa cạnh may ghép tương ứng và phê duyệt.';
+      const b0 = bns[0];
+      if (b0.suggested_delta_mm != null) {
+        const st = b0.verified_plus_one ? 'đã kiểm chứng thêm được 1 bộ' : 'cần kiểm chứng lại bằng bộ giải';
+        return `Mảnh được đề xuất xem xét đầu tiên là ${b0.piece_id} với mức thu nhỏ cục bộ khoảng ${Math.abs(b0.suggested_delta_mm).toFixed(1)} mm (${st}). Lưu ý quan trọng: dữ liệu đầu vào không chứa thông tin đường may, nên người thiết kế bắt buộc khóa hoặc sửa đồng bộ các cạnh may ghép liên quan và duyệt thủ công; thao tác này không làm đổi bài nộp gốc.`;
+      }
+      return `Mảnh chịu áp lực lớn nhất là ${b0.piece_id}, nhưng bộ giải chưa tìm được phương án sửa nhỏ khả thi trong giới hạn cho phép. Khuyến nghị giữ nguyên rập gốc và ưu tiên khai thác phần vải thừa.`;
+    }
+    if (/(manh nao|gay tac|ap luc|bi de)/.test(q)) {
+      if (!bns.length) return 'Chưa có file dữ liệu áp lực n + 1 (diagnostics.json) từ bộ giải nên chưa xác định được mảnh gây tắc cụ thể.';
+      const b0 = bns[0];
+      return `Mảnh gây tắc lớn nhất khi thử xếp bộ thứ ${diag.attempted_n || n + 1} là ${b0.piece_id}, với mức áp lực ${(b0.pressure_score * 100).toFixed(1)}% và diện tích chồng lấn còn lại ${Number(b0.overlap_mm2 || 0).toFixed(1)} mm².`;
+    }
+    if (/(vi sao|tai sao|khong xep|chua xep|bo tiep theo|n \+ 1|n\+1)/.test(q)) {
+      if (n >= ub && ub > 0) return `Sơ đồ đã đạt ${n} bộ, chạm đúng cận trên lý thuyết ${ub} bộ nên về mặt hình học không thể xếp thêm bộ thứ ${n + 1}.`;
+      if (bns.length) {
+        const b0 = bns[0];
+        const minOv = Number(diag.min_overlap_mm2 ?? b0.overlap_mm2 ?? 0).toFixed(1);
+        return `Khi thử nhét bộ thứ ${diag.attempted_n || n + 1}, bộ giải vẫn còn chồng lấn tối thiểu ${minOv} mm² không gỡ hết về 0 được. Áp lực dồn mạnh nhất vào mảnh ${b0.piece_id} (áp lực ${(b0.pressure_score * 100).toFixed(1)}%), dù tổng diện tích vẫn còn cách cận trên lý thuyết ${gap} bộ.`;
+      }
+      return `Hiện sơ đồ xếp được ${n} bộ (cận trên lý thuyết là ${ub} bộ, còn cách ${gap} bộ). Chưa nạp file chẩn đoán lần thử n + 1 từ bộ giải nên chưa có thống kê diện tích chồng lấn chi tiết.`;
+    }
+    if (/(can tren|toi da|con cach|ly thuyet)/.test(q)) {
+      return `Cận trên lý thuyết của bộ rập này là ${ub} bộ. Hiện tại sơ đồ đã xếp được ${n} bộ, còn cách cận trên ${gap} bộ. (Lưu ý: cận trên là giới hạn lý thuyết có tính khe 1 mm, chưa chắc đạt được thực tế do hình dạng mảnh).`;
+    }
+    if (/(ti le|phan tram|%|hieu suat|su dung vai)/.test(q)) {
+      return `Tỉ lệ sử dụng vải hiện tại đạt ${util}% trên tấm vải ${facts.L} × ${facts.W} mm (với ${n} bộ hoàn chỉnh, mỗi bộ có diện tích ${setArea} mm²).`;
+    }
+    return `Sơ đồ hiện tại xếp được ${n} bộ hoàn chỉnh (tổng ${facts.total_pieces_placed} mảnh) trên vải ${facts.L} × ${facts.W} mm. Diện tích 1 bộ là ${setArea} mm², diện tích vải thừa WA = ${waMm2} mm² (${waM2} m²), tỉ lệ sử dụng vải đạt ${util}% và cận trên lý thuyết là ${ub} bộ (còn cách ${gap} bộ).`;
+  }
+
+  // ---- Dữ liệu mẫu tích hợp sẵn (Ví dụ chuẩn BTC + Bộ rập quần áo có đa giác lõm) ----
+  function getSampleBTC() {
+    const input = {
+      L: 6000, W: 1500,
+      pieces: [
+        { id: 'R1', quantity: 2, vertices: [[0, 0], [60, 0], [60, 80], [0, 80]] },
+        { id: 'C1', quantity: 1, radius: 50 }
+      ]
+    };
+    const solution = {
+      placements: [
+        { set_id: 1, piece_id: 'R1', vertices: [[0, 0], [60, 0], [60, 80], [0, 80]] },
+        { set_id: 1, piece_id: 'R1', vertices: [[180, 0], [180, 60], [100, 60], [100, 0]] },
+        { set_id: 1, piece_id: 'C1', center: [260, 50] },
+        { set_id: 2, piece_id: 'R1', vertices: [[400, 0], [460, 0], [460, 80], [400, 80]] },
+        { set_id: 2, piece_id: 'R1', vertices: [[580, 0], [580, 60], [500, 60], [500, 0]] },
+        { set_id: 2, piece_id: 'C1', center: [660, 50] }
+      ]
+    };
+    return { name: 'Ví dụ chuẩn Đề thi BTC (2 R1 + 1 C1, n=2)', input, solution, solutionB: null, diagnostics: null };
+  }
+
+  function shiftPoly(verts, dx, dy) {
+    return verts.map(([x, y]) => [x + dx, y + dy]);
+  }
+
+  function getSampleGarment() {
+    const thanAo = [[0, 0], [460, 0], [460, 420], [400, 460], [400, 640], [290, 640], [230, 570], [170, 640], [60, 640], [60, 460], [0, 420]];
+    const tayAo = [[30, 0], [290, 0], [320, 280], [160, 400], [0, 280]];
+    const coAo = [[0, 0], [340, 0], [300, 110], [40, 110]];
+    const tuiAo = [[0, 0], [160, 0], [160, 130], [80, 180], [0, 130]];
+    const input = {
+      L: 6000, W: 1500,
+      pieces: [
+        { id: 'than_ao', quantity: 2, vertices: thanAo },
+        { id: 'tay_ao', quantity: 2, vertices: tayAo },
+        { id: 'co_ao', quantity: 1, vertices: coAo },
+        { id: 'tui_ao', quantity: 2, vertices: tuiAo },
+        { id: 'khuy_tron', quantity: 1, radius: 65 }
+      ]
+    };
+
+    const makePlacements = offsets => {
+      const placements = [];
+      offsets.forEach((dx, idx) => {
+        const sid = idx + 1;
+        placements.push(
+          { set_id: sid, piece_id: 'than_ao', vertices: shiftPoly(thanAo, dx + 0, 0) },
+          { set_id: sid, piece_id: 'than_ao', vertices: shiftPoly(thanAo, dx + 0, 680) },
+          { set_id: sid, piece_id: 'co_ao', vertices: shiftPoly(coAo, dx + 0, 1360) },
+          { set_id: sid, piece_id: 'tay_ao', vertices: shiftPoly(tayAo, dx + 500, 0) },
+          { set_id: sid, piece_id: 'tay_ao', vertices: shiftPoly(tayAo, dx + 500, 440) },
+          { set_id: sid, piece_id: 'tui_ao', vertices: shiftPoly(tuiAo, dx + 500, 880) },
+          { set_id: sid, piece_id: 'tui_ao', vertices: shiftPoly(tuiAo, dx + 700, 880) },
+          { set_id: sid, piece_id: 'khuy_tron', center: [dx + 590, 1180] }
+        );
+      });
+      return { placements };
+    };
+
+    const solution = makePlacements([0, 900, 1800, 2700, 3600]);
+    const solutionB = makePlacements([0, 1280, 2560, 3840, 5120]);
+    const diagnostics = {
+      schema_version: '1.0',
+      note: 'Dữ liệu chẩn đoán mẫu minh họa giao diện trước khi nối trực tiếp log áp lực từ bộ giải Trung.',
+      attempted_n: 6,
+      min_overlap_mm2: 384.2,
+      phase_history: [
+        { phase: 'ket_tinh', label: '1. Kết tinh', n: 4, time_ms: 280 },
+        { phase: 'nung_chay', label: '2. Nung chảy', n: 5, time_ms: 19400 },
+        { phase: 'toi', label: '3. Tôi (dồn vải thừa)', n: 5, time_ms: 24100 }
+      ],
+      bottleneck_pieces: [
+        {
+          piece_id: 'than_ao',
+          pressure_score: 0.91,
+          overlap_mm2: 246.8,
+          voice_message: 'Tôi đang bị đè mạnh nhất khi thử bộ thứ 6!',
+          conflict_bbox: [3580, 0, 4480, 1340],
+          suggested_delta_mm: -3.5,
+          verified_plus_one: true,
+          note: 'Thu hẹp 3.5 mm dọc cạnh sườn ngoài (cần khóa hoặc chỉnh đồng bộ cạnh may ghép thân trước – thân sau).'
+        },
+        {
+          piece_id: 'tay_ao',
+          pressure_score: 0.58,
+          overlap_mm2: 137.4,
+          voice_message: 'Quanh tôi còn ít khe xoay ở cụm cuối.',
+          conflict_bbox: [4080, 0, 4440, 860],
+          suggested_delta_mm: -2.0,
+          verified_plus_one: false,
+          note: 'Giảm nhẹ 2.0 mm ở đầu tay áo giúp giảm chồng lấn nhưng chưa đủ thêm trọn bộ thứ 6.'
+        }
+      ]
+    };
+    return {
+      name: 'Bộ rập quần áo mẫu (đa giác lõm + hình tròn + so sánh A/B + áp lực n+1)',
+      input, solution, solutionB, diagnostics
+    };
+  }
+
+  function formatSolutionJSON(solutionSpec) {
+    const out = {
+      placements: ((solutionSpec && solutionSpec.placements) || []).map(pl => {
+        if (pl.center != null) {
+          return {
+            set_id: pl.set_id,
+            piece_id: pl.piece_id,
+            center: [Number(pl.center[0].toFixed(12)), Number(pl.center[1].toFixed(12))]
+          };
+        }
+        return {
+          set_id: pl.set_id,
+          piece_id: pl.piece_id,
+          vertices: (pl.vertices || []).map(([x, y]) => [Number(x.toFixed(12)), Number(y.toFixed(12))])
+        };
+      })
+    };
+    return JSON.stringify(out, null, 2);
+  }
+
+  function solveBrowserBLF(inputSpec, mode = 'crystal') {
+    const L = Number(inputSpec.L || 6000);
+    const W = Number(inputSpec.W || 1500);
+    const pieces = inputSpec.pieces || [];
+    if (!pieces.length) return { placements: [] };
+    const safeGap = 1.1; // > 1.0 mm biên an toàn tuyệt đối
+    const ub = computeUpperBound(pieces, L, W);
+
+    // Chuẩn bị 2 góc xoay cứng 0° và 90° (CCW, không lật) cho mỗi loại mảnh
+    const orientInfo = (def, rotate90) => {
+      if (def.radius != null) {
+        const r = Number(def.radius);
+        return { isCircle: true, r, w: 2 * r, h: 2 * r };
+      }
+      const pts = (def.vertices || []).map(([x, y]) => (rotate90 ? [-y, x] : [x, y]));
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (const [x, y] of pts) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+      return {
+        isCircle: false,
+        w: maxX - minX,
+        h: maxY - minY,
+        norm: pts.map(([x, y]) => [x - minX, y - minY])
+      };
+    };
+
+    const tryPack = (count, preferCompact) => {
+      if (count <= 0) return [];
+      const items = [];
+      for (const def of pieces) {
+        const qty = def.quantity || 1;
+        const o0 = orientInfo(def, false);
+        const o90 = orientInfo(def, true);
+        const pick = preferCompact && o90.h < o0.h ? o90 : o0;
+        for (let k = 0; k < count * qty; k++) {
+          items.push({ def, qty, idx: k, orient: pick });
+        }
+      }
+      items.sort((a, b) => (b.orient.h - a.orient.h) || (b.orient.w - a.orient.w));
+
+      let x = 0, y = 0, rowH = 0;
+      const placements = [];
+      for (const it of items) {
+        const { orient } = it;
+        if (x > 0 && x + orient.w > L + 1e-9) {
+          x = 0;
+          y += rowH + safeGap;
+          rowH = 0;
+        }
+        if (x + orient.w > L + 1e-9 || y + orient.h > W + 1e-9) return null;
+        const sid = Math.floor(it.idx / it.qty) + 1;
+        if (orient.isCircle) {
+          placements.push({
+            set_id: sid,
+            piece_id: it.def.id,
+            center: [x + orient.r, y + orient.r]
+          });
+        } else {
+          placements.push({
+            set_id: sid,
+            piece_id: it.def.id,
+            vertices: orient.norm.map(([px, py]) => [px + x, py + y])
+          });
+        }
+        x += orient.w + safeGap;
+        if (orient.h > rowH) rowH = orient.h;
+      }
+      return placements;
+    };
+
+    // Tìm nhị phân số bộ lớn nhất xếp được theo khung bao BLF
+    const preferCompact = mode !== 'blf';
+    let lo = 0, hi = Math.max(1, ub), best = [];
+    while (lo <= hi) {
+      const mid = Math.floor((lo + hi) / 2);
+      const packed = tryPack(mid, preferCompact);
+      if (packed !== null) {
+        best = packed;
+        lo = mid + 1;
+      } else {
+        hi = mid - 1;
+      }
+    }
+    return { placements: best };
+  }
+
+  global.TalkingFabricCore = {
+    AI_LABEL,
+    ACCESSORIES,
+    SAMPLE_QUESTIONS_10,
+    computePieceArea,
+    computeSetArea,
+    computeUpperBound,
+    evaluateSolution,
+    verifyRectVectorClearance,
+    analyzeWaste,
+    suggestAccessories,
+    buildFacts,
+    verifyNumericGrounding,
+    answerOffline,
+    getSampleBTC,
+    getSampleGarment,
+    formatSolutionJSON,
+    solveBrowserBLF
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+
+<!-- ==================== GIAO DIỆN TƯƠNG TÁC TAB 1 (DUY) ==================== -->
+<script id="web-ui">
+(function() {
+  'use strict';
+  const Core = window.TalkingFabricCore;
+  const $ = id => document.getElementById(id);
+
+  // Chuyển đổi 2 tab chính (Sơ đồ 6000x1500 vs Minh họa Cái hũ)
+  const mainTabs = [
+    { btn: $('tabBtnReal'), panel: $('panelReal') },
+    { btn: $('tabBtnJar'), panel: $('panelJar') }
+  ];
+  mainTabs.forEach(({ btn, panel }) => {
+    btn.addEventListener('click', () => {
+      mainTabs.forEach(t => {
+        const active = t.btn === btn;
+        t.btn.setAttribute('aria-selected', String(active));
+        t.panel.hidden = !active;
+      });
+      if (panel === $('panelReal')) drawFabric();
+    });
+  });
+
+  // Chuyển đổi 3 tab lớp tư vấn bên phải
+  const sideTabs = [
+    { btn: $('sideBtnWaste'), pane: $('sideWaste') },
+    { btn: $('sideBtnAdvice'), pane: $('sideAdvice') },
+    { btn: $('sideBtnChat'), pane: $('sideChat') }
+  ];
+  function activateSideTab(targetBtn) {
+    sideTabs.forEach(t => {
+      const active = t.btn === targetBtn;
+      t.btn.setAttribute('aria-selected', String(active));
+      t.pane.hidden = !active;
+    });
+  }
+  sideTabs.forEach(({ btn }) => btn.addEventListener('click', () => activateSideTab(btn)));
+
+  // Trạng thái ứng dụng
+  const state = {
+    label: '',
+    input: null,
+    solutionA: null,
+    solutionB: null,
+    activePlan: 'A',
+    diagnostics: null,
+    metrics: null,
+    waste: null,
+    wasteB: null,
+    facts: null,
+    decisions: {},
+    proxyOnline: false,
+    geminiReady: false,
+    solverReady: false,
+    solverBusy: false,
+    view: { zoom: 1, panX: 0, panY: 0 },
+    hoverPlacement: null
+  };
+
+  const SET_PALETTE = ['#2f5d73', '#d08a2e', '#7fa650', '#5a4e7c', '#2b8a8a', '#b85d3b', '#4d7c8a', '#9c6f2f'];
+
+  function activeSolution() {
+    return state.activePlan === 'B' && state.solutionB ? state.solutionB : state.solutionA;
+  }
+
+  function classifyPieceGroup(piece, maxArea) {
+    if (piece.radius != null) return 'cat';
+    const ratio = Core.computePieceArea(piece) / (maxArea || 1);
+    if (ratio >= 0.45) return 'da';
+    if (ratio >= 0.16) return 'soi';
+    return 'cat';
+  }
+
+  function recomputeAll(statusMsg) {
+    const sol = activeSolution();
+    state.metrics = Core.evaluateSolution(state.input, sol);
+    state.waste = Core.analyzeWaste(state.input, sol);
+    if (state.solutionB) {
+      const mB = Core.evaluateSolution(state.input, state.solutionB);
+      const wA = state.activePlan === 'A' ? state.waste : Core.analyzeWaste(state.input, state.solutionA);
+      const wB = state.activePlan === 'B' ? state.waste : Core.analyzeWaste(state.input, state.solutionB);
+      state.wasteB = { mB, wA, wB };
+    } else {
+      state.wasteB = null;
+    }
+    state.facts = Core.buildFacts(state.metrics, state.waste, state.diagnostics);
+
+    if (statusMsg) $('loadStatus').textContent = statusMsg;
+    renderMetrics();
+    renderCompareBar();
+    renderWastePanel();
+    renderAdvicePanel();
+    drawFabric();
+  }
+
+  function renderMetrics() {
+    const m = state.metrics;
+    const setCard = (id, val, sub, cls) => {
+      const el = $(id);
+      el.className = 'metric' + (cls ? ' ' + cls : '');
+      el.querySelector('.v').textContent = val;
+      el.querySelector('.sub').textContent = sub;
+    };
+    setCard('mN', `${m.n} bộ`, `${m.totalPiecesPlaced} mảnh (${m.piecesPerSet} mảnh/bộ)`);
+    setCard('mWA', `${m.waM2.toFixed(3)} m²`, `${Math.round(m.waMm2).toLocaleString('vi-VN')} mm²`);
+    setCard('mUtil', `${m.utilPct.toFixed(2)}%`, `A_bộ = ${m.setArea.toFixed(1)} mm²`);
+    setCard('mUB', `${m.upperBound} bộ`, `Còn cách cận trên: ${m.gapToUpper} bộ (có tính khe 1 mm)`);
+    setCard(
+      'mCheck',
+      m.basicOk ? 'Đạt cơ bản' : `${m.warnings.length} cảnh báo`,
+      m.basicOk ? 'Đủ mảnh & trong khung (cần checker vector chính thức)' : m.warnings[0],
+      m.basicOk ? 'ok' : 'warn'
+    );
+  }
+
+  function renderCompareBar() {
+    const bar = $('compareBar');
+    if (!state.solutionB || !state.wasteB) {
+      bar.hidden = true;
+      return;
+    }
+    bar.hidden = false;
+    $('btnPlanA').className = state.activePlan === 'A' ? 'nho chinh' : 'nho phu';
+    $('btnPlanB').className = state.activePlan === 'B' ? 'nho chinh' : 'nho phu';
+    const rA = state.wasteB.wA.rects[0];
+    const rB = state.wasteB.wB.rects[0];
+    const tA = rA ? `${rA.w}×${rA.h} mm` : 'không có';
+    const tB = rB ? `${rB.w}×${rB.h} mm` : 'không có';
+    $('compareSummary').textContent = `Hình chữ nhật thừa lớn nhất: Phương án A = ${tA} | Phương án B = ${tB} (cùng n = ${state.metrics.n} bộ).`;
+  }
+
+  function renderWastePanel() {
+    const rects = state.waste.rects;
+    const rBox = $('wasteRectsBox');
+    if (!rects.length) {
+      rBox.innerHTML = '<div class="notice">Không tìm thấy hình chữ nhật trống nào lớn hơn 80 × 80 mm với khe ≥ 1 mm.</div>';
+    } else {
+      let html = '<table class="mini-table"><tr><th>#</th><th>Kích thước (mm)</th><th>Diện tích</th><th>Khe vector</th></tr>';
+      rects.forEach((r, i) => {
+        html += `<tr class="so"><td><b>V${i + 1}</b></td><td>${r.w} × ${r.h}</td><td>${(r.area_mm2 / 1e6).toFixed(3)} m²</td><td><span class="pill ok">≥ ${r.min_clearance_mm} mm</span></td></tr>`;
+      });
+      html += '</table>';
+      rBox.innerHTML = html;
+    }
+
+    const accs = state.waste.suggestions;
+    const aBox = $('accessoryBox');
+    if (!accs.length) {
+      aBox.innerHTML = '<p style="font-size:13px;color:var(--mo)">Vùng vải thừa hiện nhỏ hơn danh mục phụ kiện chuẩn.</p>';
+    } else {
+      let html = '<table class="mini-table"><tr><th>Phụ kiện</th><th>Kích thước</th><th>Số lượng</th><th>Hướng</th></tr>';
+      accs.forEach(a => {
+        html += `<tr class="so"><td><b>${a.name}</b></td><td>${a.w} × ${a.h} mm</td><td><b>${a.count}</b> chiếc</td><td>${a.orientation}</td></tr>`;
+      });
+      html += '</table>';
+      aBox.innerHTML = html;
+    }
+  }
+
+  function renderAdvicePanel() {
+    const diag = state.diagnostics;
+    const phBox = $('phaseHistoryBox');
+    const listBox = $('adviceListBox');
+    phBox.innerHTML = '';
+
+    if (!diag || !(diag.bottleneck_pieces && diag.bottleneck_pieces.length)) {
+      listBox.innerHTML = `
+        <div class="notice" style="margin-top:10px">
+          Chưa nạp <b>diagnostics.json</b> từ bộ giải (hoặc bộ rập này chưa có gợi ý sửa nhỏ phù hợp để đạt bộ thứ ${state.metrics.n + 1}).
+          Hệ thống báo trung thực là không có gợi ý sửa rập và khuyến nghị khai thác <b>Vải thừa</b>.
+        </div>
+        <button class="phu nho" id="btnJumpWaste" style="margin-top:8px">Chuyển sang tab Vải thừa</button>
+      `;
+      const jump = $('btnJumpWaste');
+      if (jump) jump.addEventListener('click', () => activateSideTab($('sideBtnWaste')));
+      return;
+    }
+
+    (diag.phase_history || []).forEach(p => {
+      const chip = document.createElement('span');
+      chip.className = 'phase-chip so';
+      chip.textContent = `${p.label}: ${p.n} bộ (${(p.time_ms / 1000).toFixed(1)}s)`;
+      phBox.appendChild(chip);
+    });
+
+    listBox.innerHTML = `<p style="font-size:13px;margin:6px 0">Lần thử bộ thứ <b>${diag.attempted_n || state.metrics.n + 1}</b> còn chồng lấn nhỏ nhất <b>${Number(diag.min_overlap_mm2 || 0).toFixed(1)} mm²</b>:</p>`;
+    diag.bottleneck_pieces.forEach((b, idx) => {
+      const pct = Math.round((b.pressure_score || 0) * 100);
+      const dec = state.decisions[b.piece_id] || 'pending';
+      const card = document.createElement('div');
+      card.className = 'advice-card' + (idx === 0 ? ' top' : '');
+      const statusBadge = b.verified_plus_one
+        ? '<span class="pill ok">Đã kiểm chứng +1 bộ</span>'
+        : '<span class="pill">Chưa đủ +1 bộ</span>';
+      const decNote = dec === 'approved'
+        ? '<span class="pill ok">Người thiết kế: ĐÃ DUYỆT (chỉ lưu lớp tư vấn)</span>'
+        : dec === 'rejected'
+          ? '<span class="pill err">Người thiết kế: TỪ CHỐI</span>'
+          : '<span class="pill">Chờ người thiết kế duyệt</span>';
+      card.innerHTML = `
+        <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+          <b>#${idx + 1} Mảnh: ${b.piece_id}</b>
+          ${statusBadge}
+        </div>
+        <div class="bar-bg"><div class="bar-fill" style="width:${Math.min(100, pct)}%"></div></div>
+        <div class="so" style="font-size:12px;color:var(--mo)">Áp lực: <b>${pct}%</b> · Chồng lấn: <b>${Number(b.overlap_mm2 || 0).toFixed(1)} mm²</b>${b.suggested_delta_mm != null ? ` · Gợi ý chỉnh: <b>${b.suggested_delta_mm} mm</b>` : ''}</div>
+        <p style="font-size:13px;margin:6px 0">${b.note || ''}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px">
+          <button class="nho tot ${dec === 'approved' ? 'active' : ''}" data-act="approve" data-pid="${b.piece_id}">Duyệt gợi ý</button>
+          <button class="nho canh-bao ${dec === 'rejected' ? 'active' : ''}" data-act="reject" data-pid="${b.piece_id}">Từ chối</button>
+          ${decNote}
+        </div>
+      `;
+      listBox.appendChild(card);
+    });
+
+    listBox.querySelectorAll('button[data-act]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pid = btn.getAttribute('data-pid');
+        state.decisions[pid] = btn.getAttribute('data-act') === 'approve' ? 'approved' : 'rejected';
+        renderAdvicePanel();
+      });
+    });
+  }
+
+  // ---- Vẽ Canvas 6000x1500 (trục Y hướng lên, gốc (0,0) ở góc dưới-trái) ----
+  const canvas = $('fabricCanvas');
+  const ctx = canvas.getContext('2d');
+  const PAD = { l: 48, r: 16, t: 18, b: 34 };
+
+  function getTransform() {
+    const L = state.metrics ? state.metrics.L : 6000;
+    const W = state.metrics ? state.metrics.W : 1500;
+    const innerW = canvas.width - PAD.l - PAD.r;
+    const innerH = canvas.height - PAD.t - PAD.b;
+    const baseScale = Math.min(innerW / L, innerH / W);
+    const scale = baseScale * state.view.zoom;
+    const ox = PAD.l + (innerW - L * scale) * 0.5 + state.view.panX;
+    const oy = PAD.t + (innerH - W * scale) * 0.5 + state.view.panY;
+    return {
+      L, W, scale, ox, oy,
+      toX: x => ox + x * scale,
+      toY: y => oy + (W - y) * scale,
+      fromX: px => (px - ox) / scale,
+      fromY: py => W - (py - oy) / scale
+    };
+  }
+
+  function drawFabric() {
+    if (!state.input || !state.metrics) return;
+    const sol = activeSolution();
+    const t = getTransform();
+    const L = t.L, W = t.W;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#f6f9fa';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Nền tấm vải (vùng thừa màu nước giống minh-hoa)
+    const fx = t.toX(0), fy = t.toY(W), fw = L * t.scale, fh = W * t.scale;
+    ctx.save();
+    ctx.fillStyle = $('chkWaste').checked ? '#cfe6ee' : '#ffffff';
+    ctx.fillRect(fx, fy, fw, fh);
+
+    // Lưới tọa độ 500 mm
+    if ($('chkGrid').checked) {
+      ctx.strokeStyle = 'rgba(23,48,59,0.12)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let x = 0; x <= L; x += 500) {
+        const px = t.toX(x);
+        ctx.moveTo(px, fy);
+        ctx.lineTo(px, fy + fh);
+      }
+      for (let y = 0; y <= W; y += 500) {
+        const py = t.toY(y);
+        ctx.moveTo(fx, py);
+        ctx.lineTo(fx + fw, py);
+      }
+      ctx.stroke();
+    }
+
+    // Chuẩn bị dữ liệu tô màu mảnh & bản đồ áp lực
+    const pieces = state.input.pieces || [];
+    const pieceMap = new Map(pieces.map(p => [String(p.id), p]));
+    const maxArea = Math.max(1, ...pieces.map(p => Core.computePieceArea(p)));
+    const groupColors = { da: '#2f5d73', soi: '#d08a2e', cat: '#7fa650' };
+    const pressureByPid = new Map();
+    if (state.diagnostics && state.diagnostics.bottleneck_pieces) {
+      state.diagnostics.bottleneck_pieces.forEach(b => pressureByPid.set(String(b.piece_id), b));
+    }
+    const mode = $('colorMode').value;
+    const showHeat = $('chkHeat').checked;
+
+    // Vẽ từng mảnh đã đặt
+    for (const pl of (sol && sol.placements) || []) {
+      const pid = String(pl.piece_id);
+      const def = pieceMap.get(pid);
+      if (!def) continue;
+      const bn = pressureByPid.get(pid);
+      let fill = mode === 'set'
+        ? SET_PALETTE[(Number(pl.set_id) - 1) % SET_PALETTE.length]
+        : groupColors[classifyPieceGroup(def, maxArea)];
+      if (showHeat && bn && bn.pressure_score > 0.35) {
+        const a = 0.45 + 0.5 * Math.min(1, bn.pressure_score);
+        fill = `rgba(200,53,43,${a.toFixed(2)})`;
+      }
+
+      ctx.beginPath();
+      if (pl.center != null) {
+        ctx.arc(t.toX(pl.center[0]), t.toY(pl.center[1]), (def.radius || 0) * t.scale, 0, Math.PI * 2);
+      } else {
+        const vs = pl.vertices || [];
+        vs.forEach((pt, idx) => {
+          const px = t.toX(pt[0]), py = t.toY(pt[1]);
+          if (idx === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        });
+        ctx.closePath();
+      }
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.lineWidth = state.hoverPlacement === pl ? 2.4 : 1;
+      ctx.strokeStyle = state.hoverPlacement === pl ? '#17303b' : (showHeat && bn ? '#8f1d15' : 'rgba(23,48,59,0.55)');
+      ctx.stroke();
+    }
+
+    // Lớp phủ hình chữ nhật vải thừa lớn nhất (Mốc 23/12)
+    if ($('chkWaste').checked && state.waste && state.waste.rects.length) {
+      state.waste.rects.forEach((r, idx) => {
+        const rx = t.toX(r.x), ry = t.toY(r.y + r.h), rw = r.w * t.scale, rh = r.h * t.scale;
+        ctx.fillStyle = idx === 0 ? 'rgba(46,125,79,0.16)' : 'rgba(46,125,79,0.09)';
+        ctx.fillRect(rx, ry, rw, rh);
+        ctx.setLineDash([6, 4]);
+        ctx.lineWidth = idx === 0 ? 2 : 1.2;
+        ctx.strokeStyle = '#1f6b3f';
+        ctx.strokeRect(rx, ry, rw, rh);
+        ctx.setLineDash([]);
+        if (rw > 56 && rh > 22) {
+          ctx.fillStyle = '#17303b';
+          ctx.font = '700 12px "Segoe UI",sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(`V${idx + 1}: ${r.w}×${r.h} mm`, rx + rw / 2, ry + rh / 2);
+        }
+      });
+    }
+
+    // Vùng xung đột & bong bóng "Mảnh rập lên tiếng" (Mốc 25/12)
+    if (showHeat && state.diagnostics && state.diagnostics.bottleneck_pieces) {
+      state.diagnostics.bottleneck_pieces.forEach((b, idx) => {
+        if (b.conflict_bbox && b.conflict_bbox.length === 4) {
+          const [x1, y1, x2, y2] = b.conflict_bbox;
+          ctx.setLineDash([4, 3]);
+          ctx.lineWidth = 1.6;
+          ctx.strokeStyle = '#c8352b';
+          ctx.strokeRect(t.toX(x1), t.toY(y2), (x2 - x1) * t.scale, (y2 - y1) * t.scale);
+          ctx.setLineDash([]);
+        }
+        if ($('chkVoice').checked && idx === 0 && b.conflict_bbox) {
+          const [x1, y1, x2, y2] = b.conflict_bbox;
+          const ax = t.toX((x1 + x2) / 2), ay = t.toY((y1 + y2) / 2);
+          const msg = b.voice_message || `Mảnh ${b.piece_id} đang bị đè (${Math.round(b.pressure_score * 100)}%)`;
+          ctx.font = '600 12px "Segoe UI",sans-serif';
+          const tw = ctx.measureText(msg).width + 16;
+          const bx = Math.max(fx + 6, Math.min(ax - tw / 2, fx + fw - tw - 6));
+          const by = Math.max(fy + 8, ay - 36);
+          ctx.fillStyle = '#c8352b';
+          ctx.beginPath();
+          ctx.roundRect(bx, by, tw, 24, 5);
+          ctx.fill();
+          ctx.fillStyle = '#fff';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(msg, bx + 8, by + 12);
+        }
+      });
+    }
+
+    // Viền tấm vải & Thước đo mm
+    ctx.strokeStyle = '#17303b';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(fx, fy, fw, fh);
+
+    ctx.fillStyle = '#546a74';
+    ctx.font = '11px "Segoe UI",sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    for (let x = 0; x <= L; x += 1000) {
+      const px = t.toX(x);
+      ctx.fillText(`${x}`, px, fy + fh + 6);
+    }
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    for (let y = 0; y <= W; y += 500) {
+      const py = t.toY(y);
+      ctx.fillText(`${y}`, fx - 6, py);
+    }
+    ctx.textAlign = 'left';
+    ctx.fillText('(0,0)', fx + 2, fy + fh + 19);
+    ctx.restore();
+  }
+
+  // Zoom & Pan & Hover tooltip
+  let dragging = false, dragStart = null;
+  canvas.addEventListener('mousedown', e => {
+    dragging = true;
+    dragStart = { x: e.clientX - state.view.panX, y: e.clientY - state.view.panY };
+  });
+  window.addEventListener('mouseup', () => { dragging = false; });
+  canvas.addEventListener('mousemove', e => {
+    const rect = canvas.getBoundingClientRect();
+    const cx = (e.clientX - rect.left) * (canvas.width / rect.width);
+    const cy = (e.clientY - rect.top) * (canvas.height / rect.height);
+    if (dragging && dragStart) {
+      state.view.panX = e.clientX - dragStart.x;
+      state.view.panY = e.clientY - dragStart.y;
+      drawFabric();
+      return;
+    }
+    if (!state.input || !state.metrics) return;
+    const t = getTransform();
+    const wx = t.fromX(cx), wy = t.fromY(cy);
+    const sol = activeSolution();
+    const pieceMap = new Map((state.input.pieces || []).map(p => [String(p.id), p]));
+    let hit = null;
+    for (const pl of (sol && sol.placements) || []) {
+      const def = pieceMap.get(String(pl.piece_id));
+      if (!def) continue;
+      if (pl.center != null) {
+        if (Math.hypot(wx - pl.center[0], wy - pl.center[1]) <= def.radius) { hit = { pl, def }; break; }
+      } else {
+        const vs = pl.vertices || [];
+        let inside = false;
+        for (let i = 0, j = vs.length - 1; i < vs.length; j = i++) {
+          const xi = vs[i][0], yi = vs[i][1], xj = vs[j][0], yj = vs[j][1];
+          if (((yi > wy) !== (yj > wy)) && (wx < ((xj - xi) * (wy - yi)) / (yj - yi) + xi)) inside = !inside;
+        }
+        if (inside) { hit = { pl, def }; break; }
+      }
+    }
+    const tip = $('canvasTooltip');
+    if (hit) {
+      state.hoverPlacement = hit.pl;
+      const area = Core.computePieceArea(hit.def).toFixed(1);
+      const shapeDesc = hit.def.radius != null ? `Hình tròn r = ${hit.def.radius} mm` : `Đa giác ${(hit.def.vertices || []).length} đỉnh`;
+      tip.innerHTML = `<b>${hit.pl.piece_id}</b> (Bộ #${hit.pl.set_id})<br>${shapeDesc}<br>Diện tích: ${area} mm²<br>Con trỏ: (${wx.toFixed(0)}, ${wy.toFixed(0)}) mm`;
+      tip.style.left = `${Math.min(rect.width - 210, e.clientX - rect.left + 12)}px`;
+      tip.style.top = `${Math.max(8, e.clientY - rect.top - 10)}px`;
+      tip.style.display = 'block';
+      drawFabric();
+    } else if (state.hoverPlacement) {
+      state.hoverPlacement = null;
+      tip.style.display = 'none';
+      drawFabric();
+    } else {
+      tip.style.display = 'none';
+    }
+  });
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.15 : 0.87;
+    state.view.zoom = Math.max(0.7, Math.min(8, state.view.zoom * factor));
+    drawFabric();
+  }, { passive: false });
+
+  $('btnZoomIn').addEventListener('click', () => { state.view.zoom = Math.min(8, state.view.zoom * 1.25); drawFabric(); });
+  $('btnZoomOut').addEventListener('click', () => { state.view.zoom = Math.max(0.7, state.view.zoom * 0.8); drawFabric(); });
+  $('btnZoomReset').addEventListener('click', () => { state.view = { zoom: 1, panX: 0, panY: 0 }; drawFabric(); });
+  ['chkWaste', 'chkHeat', 'chkVoice', 'chkGrid', 'colorMode'].forEach(id => $(id).addEventListener('change', drawFabric));
+
+  $('btnPlanA').addEventListener('click', () => { state.activePlan = 'A'; recomputeAll('Đang hiển thị Phương án A.'); });
+  $('btnPlanB').addEventListener('click', () => { state.activePlan = 'B'; recomputeAll('Đang hiển thị Phương án B (so sánh vải thừa cùng số bộ).'); });
+
+  // Nạp file JSON
+  function readJsonFile(file, cb) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try { cb(JSON.parse(reader.result)); }
+      catch (err) { $('loadStatus').textContent = `Lỗi đọc JSON (${file.name}): ${err.message}`; }
+    };
+    reader.readAsText(file, 'utf-8');
+  }
+  $('fileInput').addEventListener('change', e => readJsonFile(e.target.files[0], data => {
+    state.input = data;
+    state.solutionA = { placements: [] };
+    state.solutionB = null;
+    state.diagnostics = null;
+    state.activePlan = 'A';
+    state.view = { zoom: 1, panX: 0, panY: 0 };
+    recomputeAll(`Đã nạp đầu vào ${e.target.files[0].name}. Hãy nạp thêm solution.json để hiển thị mảnh đã xếp.`);
+  }));
+  $('fileSolution').addEventListener('change', e => readJsonFile(e.target.files[0], data => {
+    state.solutionA = data;
+    state.activePlan = 'A';
+    recomputeAll(`Đã nạp lời giải ${e.target.files[0].name}.`);
+  }));
+  $('fileSolutionB').addEventListener('change', e => readJsonFile(e.target.files[0], data => {
+    state.solutionB = data;
+    recomputeAll(`Đã nạp Phương án B (${e.target.files[0].name}) để so sánh vùng vải thừa.`);
+  }));
+  $('fileDiag').addEventListener('change', e => readJsonFile(e.target.files[0], data => {
+    state.diagnostics = data;
+    recomputeAll(`Đã nạp dữ liệu chẩn đoán áp lực ${e.target.files[0].name}.`);
+  }));
+
+  function loadBuiltInSample(sample) {
+    state.label = sample.name;
+    state.input = sample.input;
+    state.solutionA = sample.solution;
+    state.solutionB = sample.solutionB;
+    state.diagnostics = sample.diagnostics;
+    state.activePlan = 'A';
+    state.decisions = {};
+    state.view = { zoom: 1, panX: 0, panY: 0 };
+    recomputeAll(`Đã nạp nhanh: ${sample.name}.`);
+  }
+  $('btnSampleBTC').addEventListener('click', () => loadBuiltInSample(Core.getSampleBTC()));
+  $('btnSampleGarment').addEventListener('click', () => loadBuiltInSample(Core.getSampleGarment()));
+
+  $('btnExport').addEventListener('click', () => {
+    const jsonStr = Core.formatSolutionJSON(activeSolution());
+    const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'solution.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  // ---- AI trò chuyện tiếng Việt (Mốc 25/12) & Chạy bộ giải tự động ----
+  function updateSolverButtons() {
+    const canRun = !state.solverBusy && Boolean(state.input);
+    $('btnRunSolver').disabled = !canRun;
+    $('btnRunSolverB').disabled = !canRun;
+    $('solverSeconds').disabled = $('solverMode').value !== 'solve';
+  }
+  $('solverMode').addEventListener('change', updateSolverButtons);
+
+  async function runSolver(targetPlan) {
+    if (!state.input || state.solverBusy) return;
+    const mode = $('solverMode').value;
+    const seconds = Math.max(1, Math.min(105, Number($('solverSeconds').value) || 10));
+    state.solverBusy = true;
+    updateSolverButtons();
+
+    // Ưu tiên gọi bộ giải gốc qua /api/solve nếu máy chủ cục bộ sẵn sàng
+    if (state.proxyOnline && state.solverReady) {
+      $('loadStatus').textContent = `Đang chạy bộ giải (chế độ ${mode}${mode === 'solve' ? `, tối đa ${seconds}s` : ''})...`;
+      try {
+        const res = await fetch('/api/solve', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ input: state.input, mode, seconds })
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          if (targetPlan === 'B') {
+            state.solutionB = data.solution;
+            state.activePlan = 'B';
+          } else {
+            state.solutionA = data.solution;
+            state.activePlan = 'A';
+          }
+          const chkNote = data.solver_check_ok === true
+            ? ` · Kiểm tra bộ giải: ${data.solver_check_output || 'OK'}`
+            : data.solver_check_ok === false
+              ? ` · Cảnh báo kiểm tra: ${data.solver_check_output}`
+              : '';
+          recomputeAll(`Đã chạy xong bộ giải (${data.mode}, ${(data.elapsed_ms / 1000).toFixed(2)}s) → Phương án ${targetPlan}${chkNote}`);
+          state.solverBusy = false;
+          updateSolverButtons();
+          return;
+        }
+      } catch (_) { /* rơi về bộ giải BLF nhanh ngay trên trình duyệt */ }
+    }
+
+    // Chế độ chạy trực tiếp trên trình duyệt (BLF nền hợp lệ, không cần máy chủ)
+    const t0 = performance.now();
+    const sol = Core.solveBrowserBLF(state.input, mode);
+    const ms = Math.round(performance.now() - t0);
+    if (targetPlan === 'B') {
+      state.solutionB = sol;
+      state.activePlan = 'B';
+    } else {
+      state.solutionA = sol;
+      state.activePlan = 'A';
+    }
+    recomputeAll(`Đã chạy bộ giải nhanh trên trình duyệt (${mode === 'blf' ? 'BLF 0°' : 'BLF xoay 0°/90°'}, ${ms} ms) → Phương án ${targetPlan}.`);
+    state.solverBusy = false;
+    updateSolverButtons();
+  }
+  $('btnRunSolver').addEventListener('click', () => runSolver('A'));
+  $('btnRunSolverB').addEventListener('click', () => runSolver('B'));
+
+  async function checkProxyHealth() {
+    if (location.protocol === 'file:') {
+      $('proxyStatus').textContent = 'Chế độ Cục bộ (Offline)';
+      $('solverStatus').textContent = 'Sẵn sàng (BLF nhanh)';
+      $('solverStatus').className = 'pill ok';
+      updateSolverButtons();
+      return;
+    }
+    try {
+      const res = await fetch('/api/health', { cache: 'no-store' });
+      if (!res.ok) throw new Error('no proxy');
+      const h = await res.json();
+      state.proxyOnline = true;
+      state.geminiReady = Boolean(h.gemini_ready);
+      state.solverReady = Boolean(h.solver_ready);
+      $('proxyStatus').textContent = state.geminiReady
+        ? `Gemini API sẵn sàng (${h.model})`
+        : 'Chế độ Cục bộ (Offline)';
+      if (state.geminiReady) $('proxyStatus').className = 'pill ok';
+      if (state.solverReady) {
+        $('solverStatus').textContent = 'Sẵn sàng (bộ giải tối ưu)';
+        $('solverStatus').className = 'pill ok';
+      } else {
+        $('solverStatus').textContent = 'Sẵn sàng (BLF nhanh)';
+        $('solverStatus').className = 'pill ok';
+      }
+    } catch (_) {
+      state.proxyOnline = false;
+      state.solverReady = false;
+      $('proxyStatus').textContent = 'Chế độ Cục bộ (Offline)';
+      $('solverStatus').textContent = 'Sẵn sàng (BLF nhanh)';
+      $('solverStatus').className = 'pill ok';
+    }
+    updateSolverButtons();
+  }
+
+  async function askAdvisor(question) {
+    const offlineOnly = $('chkOfflineOnly').checked || !state.proxyOnline;
+    if (!offlineOnly) {
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question, facts: state.facts, mode: 'auto' })
+        });
+        if (res.ok) return await res.json();
+      } catch (_) { /* rơi về chế độ cục bộ bên dưới */ }
+    }
+    const answer = Core.answerOffline(question, state.facts);
+    const check = Core.verifyNumericGrounding(answer, state.facts);
+    return {
+      answer,
+      ai_generated_label: Core.AI_LABEL,
+      mode_used: 'offline',
+      model: 'offline-structured',
+      grounding_verified: check.ok,
+      ungrounded_numbers: check.ungrounded,
+      source_facts: state.facts
+    };
+  }
+
+  function appendMessage(role, payload) {
+    const log = $('chatLog');
+    const div = document.createElement('div');
+    div.className = 'msg ' + role;
+    if (role === 'user') {
+      div.textContent = payload;
+    } else {
+      const modeTag = payload.mode_used === 'gemini' ? `Gemini (${payload.model})` : 'Cục bộ (Offline)';
+      const verifyTag = payload.grounding_verified
+        ? '<span class="pill ok">Đối chiếu số liệu ✓</span>'
+        : '<span class="pill err">Cảnh báo số lạ</span>';
+      const compactFacts = {
+        n: payload.source_facts.n,
+        upper_bound: payload.source_facts.upper_bound,
+        wa_mm2: payload.source_facts.wa_mm2,
+        utilization_pct: payload.source_facts.utilization_pct,
+        largest_empty_rect: payload.source_facts.largest_empty_rects[0] || null,
+        top_bottleneck: (payload.source_facts.diagnostics && payload.source_facts.diagnostics.bottleneck_pieces && payload.source_facts.diagnostics.bottleneck_pieces[0]) || null
+      };
+      div.innerHTML = `
+        <div class="msg-meta">
+          <span class="pill ai">${payload.ai_generated_label || Core.AI_LABEL}</span>
+          <span>${modeTag}</span>
+          ${verifyTag}
+        </div>
+        <div class="msg-body"></div>
+        <details><summary style="cursor:pointer">Số liệu gốc đối chiếu</summary><pre>${JSON.stringify(compactFacts, null, 2)}</pre></details>
+      `;
+      div.querySelector('.msg-body').textContent = payload.answer;
+    }
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  async function submitQuestion(q) {
+    const text = q.trim();
+    if (!text) return;
+    appendMessage('user', text);
+    const resp = await askAdvisor(text);
+    appendMessage('ai', resp);
+  }
+
+  $('chatForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const inp = $('chatInput');
+    const q = inp.value;
+    inp.value = '';
+    await submitQuestion(q);
+  });
+
+  // Render 10 nút câu hỏi mẫu
+  const qBox = $('quickQuestions');
+  Core.SAMPLE_QUESTIONS_10.forEach((q, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'quick-q';
+    b.textContent = `${i + 1}. ${q}`;
+    b.addEventListener('click', () => submitQuestion(q));
+    qBox.appendChild(b);
+  });
+
+  $('btnRun10Tests').addEventListener('click', async () => {
+    const box = $('auditResult');
+    box.hidden = false;
+    box.textContent = 'Đang chạy kiểm thử 10 câu hỏi mẫu...';
+    let pass = 0;
+    const rows = [];
+    for (let i = 0; i < Core.SAMPLE_QUESTIONS_10.length; i++) {
+      const q = Core.SAMPLE_QUESTIONS_10[i];
+      const r = await askAdvisor(q);
+      const ok = r.grounding_verified && r.ai_generated_label === Core.AI_LABEL;
+      if (ok) pass++;
+      rows.push(`<tr><td>${i + 1}</td><td>${q}</td><td>${ok ? '<span class="pill ok">0 bịa số ✓</span>' : `<span class="pill err">Lỗi: ${r.ungrounded_numbers.join(', ')}</span>`}</td></tr>`);
+    }
+    box.innerHTML = `<b>Kết quả kiểm thử tự động: ${pass}/10 câu đạt chuẩn (0 bịa số, có nhãn AI)</b><table class="mini-table"><tr><th>#</th><th>Câu hỏi mẫu</th><th>Kiểm chứng</th></tr>${rows.join('')}</table>`;
+  });
+
+  // Khởi động mặc định với Bộ rập quần áo mẫu + lời chào AI
+  loadBuiltInSample(Core.getSampleGarment());
+  checkProxyHealth();
+  appendMessage('ai', {
+    answer: 'Xin chào! Tôi là trợ lý "Tấm vải biết nói". Hãy bấm một trong 10 câu hỏi mẫu bên dưới hoặc nhập câu hỏi tiếng Việt để kiểm tra số liệu sơ đồ đang mở.',
+    ai_generated_label: Core.AI_LABEL,
+    mode_used: 'offline',
+    model: 'offline-structured',
+    grounding_verified: true,
+    source_facts: state.facts
+  });
+})();
+</script>
+
+<!-- ==================== SCRIPT GỐC CỦA TAB 2: MINH HỌA "CÁI HŨ" (GIỮ NGUYÊN) ==================== -->
 <script id="engine">
 const W=300,H=150,GAP=1;
 // Mỗi mảnh là hợp của các phần lồi; "vien" là đường viền để vẽ.
